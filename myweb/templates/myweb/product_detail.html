@@ -1,0 +1,443 @@
+{% extends 'myweb/base1.html' %}
+{% load humanize %}
+
+{% block title %}{{ product.name }} | Precious Honey{% endblock %}
+
+{% block content %}
+<style>
+  .ph-product-detail{
+    --ph-primary:#F1AD1D;
+    --ph-primary-dark:#d69412;
+    --ph-dark:#1F412F;
+    --ph-cream:#FEF0D3;
+    --ph-muted:#E5E4E3;
+    --ph-black:#000000;
+    --ph-white:#ffffff;
+    --ph-text:#595959;
+    --ph-border:#ececec;
+    --ph-soft:#fff9ef;
+    --ph-soft-green:#f5faf7;
+    --ph-radius-sm:14px;
+    --ph-radius:22px;
+    --ph-radius-lg:28px;
+    --ph-shadow-xs:0 6px 18px rgba(0,0,0,.04);
+    --ph-shadow-sm:0 10px 28px rgba(0,0,0,.06);
+    --ph-shadow:0 18px 50px rgba(0,0,0,.08);
+    color:var(--ph-black);
+  }
+
+  .ph-product-detail *{box-sizing:border-box}
+  .ph-product-detail a{text-decoration:none}
+
+  .ph-back{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:20px;
+    padding:11px 16px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid rgba(31,65,47,.14);
+    box-shadow:var(--ph-shadow-xs);
+    color:var(--ph-dark);
+    font-size:14px;
+    font-weight:800;
+    transition:.25s ease;
+  }
+
+  .ph-back:hover{
+    transform:translateY(-1px);
+    background:var(--ph-soft-green);
+  }
+
+  .ph-layout{
+    display:grid;
+    grid-template-columns:minmax(0, 1.05fr) minmax(0, .95fr);
+    gap:24px;
+    align-items:start;
+  }
+
+  .ph-media-card,
+  .ph-info-card{
+    background:#fff;
+    border:1px solid var(--ph-border);
+    border-radius:28px;
+    box-shadow:var(--ph-shadow-xs);
+    overflow:hidden;
+  }
+
+  .ph-media-wrap{
+    position:relative;
+    min-height:520px;
+    background:
+      radial-gradient(circle at top right, rgba(241,173,29,.14), transparent 30%),
+      linear-gradient(135deg, #fffdf8, #f7f7f7);
+  }
+
+  .ph-media-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .ph-media-placeholder{
+    width:100%;
+    min-height:520px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:12px;
+    color:var(--ph-dark);
+    background:
+      radial-gradient(circle at top right, rgba(241,173,29,.16), transparent 30%),
+      linear-gradient(135deg, #fffdf8, #f8f8f8);
+  }
+
+  .ph-media-placeholder i{
+    font-size:54px;
+    color:var(--ph-primary);
+  }
+
+  .ph-media-placeholder span{
+    font-size:15px;
+    font-weight:700;
+    color:#6d6d6d;
+  }
+
+  .ph-info-card{
+    padding:26px;
+    position:relative;
+  }
+
+  .ph-info-card::before{
+    content:"";
+    position:absolute;
+    top:-65px;
+    right:-60px;
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(241,173,29,.12), transparent 70%);
+    pointer-events:none;
+  }
+
+  .ph-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 14px;
+    border-radius:999px;
+    background:rgba(241,173,29,.10);
+    border:1px solid rgba(241,173,29,.18);
+    color:var(--ph-dark);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    position:relative;
+    z-index:2;
+  }
+
+  .ph-badge i{
+    color:var(--ph-primary);
+    font-size:14px;
+  }
+
+  .ph-title{
+    margin:16px 0 12px;
+    color:var(--ph-dark);
+    font-size:clamp(28px, 3vw, 42px);
+    line-height:1.06;
+    letter-spacing:-.03em;
+    font-weight:900;
+    position:relative;
+    z-index:2;
+  }
+
+  .ph-meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:18px;
+    position:relative;
+    z-index:2;
+  }
+
+  .ph-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 13px;
+    border-radius:999px;
+    background:var(--ph-soft);
+    border:1px solid rgba(241,173,29,.16);
+    color:#3d3d3d;
+    font-size:12px;
+    font-weight:700;
+  }
+
+  .ph-chip i{
+    color:var(--ph-primary);
+    font-size:14px;
+  }
+
+  .ph-description{
+    color:var(--ph-text);
+    font-size:15px;
+    line-height:1.95;
+    margin:0 0 22px;
+    position:relative;
+    z-index:2;
+  }
+
+  .ph-price-box{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    padding:18px 20px;
+    border-radius:22px;
+    background:linear-gradient(135deg, #fff9ef, #ffffff);
+    border:1px solid rgba(241,173,29,.18);
+    box-shadow:var(--ph-shadow-xs);
+    margin-bottom:20px;
+    position:relative;
+    z-index:2;
+  }
+
+  .ph-price-label{
+    display:block;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#8a8a8a;
+    margin-bottom:6px;
+  }
+
+  .ph-price{
+    display:block;
+    font-size:34px;
+    font-weight:900;
+    line-height:1;
+    color:var(--ph-dark);
+  }
+
+  .ph-price-note{
+    font-size:13px;
+    color:#6e6e6e;
+    line-height:1.7;
+  }
+
+  .ph-feature-box{
+    display:grid;
+    gap:12px;
+    margin-bottom:22px;
+    position:relative;
+    z-index:2;
+  }
+
+  .ph-feature{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:14px 14px;
+    border-radius:18px;
+    background:var(--ph-soft-green);
+    border:1px solid rgba(31,65,47,.06);
+  }
+
+  .ph-feature i{
+    color:var(--ph-primary);
+    font-size:18px;
+    margin-top:2px;
+  }
+
+  .ph-feature strong{
+    display:block;
+    color:var(--ph-dark);
+    margin-bottom:3px;
+    font-size:14px;
+  }
+
+  .ph-feature span{
+    display:block;
+    color:var(--ph-text);
+    font-size:13px;
+    line-height:1.75;
+  }
+
+  .ph-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    position:relative;
+    z-index:2;
+  }
+
+  .ph-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border:none;
+    border-radius:999px;
+    padding:14px 22px;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.25s ease;
+    white-space:nowrap;
+  }
+
+  .ph-btn-primary{
+    background:linear-gradient(135deg, #25D366, #1ebe5d);
+    color:#0f2419;
+    box-shadow:0 14px 34px rgba(37,211,102,.30);
+  }
+
+  .ph-btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 18px 42px rgba(37,211,102,.38);
+  }
+
+  .ph-btn-light{
+    background:#fff;
+    color:var(--ph-dark);
+    border:1px solid rgba(31,65,47,.14);
+    box-shadow:var(--ph-shadow-xs);
+  }
+
+  .ph-btn-light:hover{
+    transform:translateY(-1px);
+    background:var(--ph-soft-green);
+  }
+
+  @media (max-width:980px){
+    .ph-layout{
+      grid-template-columns:1fr;
+    }
+
+    .ph-media-wrap,
+    .ph-media-placeholder{
+      min-height:420px;
+    }
+  }
+
+  @media (max-width:640px){
+    .ph-info-card{
+      padding:20px;
+    }
+
+    .ph-media-wrap,
+    .ph-media-placeholder{
+      min-height:300px;
+    }
+
+    .ph-price{
+      font-size:28px;
+    }
+
+    .ph-actions{
+      flex-direction:column;
+    }
+
+    .ph-actions .ph-btn{
+      width:100%;
+    }
+  }
+</style>
+
+<div class="ph-product-detail">
+  <a href="{% url 'myweb:product_list' %}" class="ph-back">
+    <i class="ri-arrow-left-line"></i> Back to Products
+  </a>
+
+  <div class="ph-layout">
+    <div class="ph-media-card">
+      <div class="ph-media-wrap">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+          <div class="ph-media-placeholder">
+            <i class="ri-image-line"></i>
+            <span>No product image available</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="ph-info-card">
+      <span class="ph-badge">
+        <i class="ri-award-line"></i>
+        Premium Honey Product
+      </span>
+
+      <h1 class="ph-title">{{ product.name }}</h1>
+
+      <div class="ph-meta-row">
+        {% if product.sku %}
+          <span class="ph-chip">
+            <i class="ri-price-tag-3-line"></i> SKU: {{ product.sku }}
+          </span>
+        {% endif %}
+        <span class="ph-chip">
+          <i class="ri-check-line"></i> Available for order
+        </span>
+      </div>
+
+      <div class="ph-description">
+        {{ product.description|linebreaks }}
+      </div>
+
+      <div class="ph-price-box">
+        <div>
+          <span class="ph-price-label">Product Price</span>
+          <span class="ph-price">Tsh {{ product.price|floatformat:0|intcomma }}</span>
+        </div>
+        <div class="ph-price-note">
+          Premium presentation, trusted quality, and direct order support through WhatsApp.
+        </div>
+      </div>
+
+      <div class="ph-feature-box">
+        <div class="ph-feature">
+          <i class="ri-shield-check-line"></i>
+          <div>
+            <strong>Trusted quality</strong>
+            <span>Prepared and presented to match a premium Precious Honey experience.</span>
+          </div>
+        </div>
+
+        <div class="ph-feature">
+          <i class="ri-whatsapp-line"></i>
+          <div>
+            <strong>Easy ordering</strong>
+            <span>Place your order directly and quickly through WhatsApp.</span>
+          </div>
+        </div>
+
+        <div class="ph-feature">
+          <i class="ri-store-2-line"></i>
+          <div>
+            <strong>Suitable for retail and personal use</strong>
+            <span>Ideal for homes, gifts, resellers, and premium honey buyers.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ph-actions">
+        <a href="{{ whatsapp_link }}" class="ph-btn ph-btn-primary" target="_blank" rel="noopener">
+          <i class="ri-whatsapp-line"></i> Order via WhatsApp
+        </a>
+        <a href="{% url 'myweb:product_list' %}" class="ph-btn ph-btn-light">
+          <i class="ri-store-2-line"></i> View More Products
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

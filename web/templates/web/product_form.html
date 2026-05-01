@@ -1,0 +1,213 @@
+{% extends "web/base.html" %}
+{% load app_permissions %}
+
+{% block title %}
+  {% if product.pk %}Edit Product{% else %}New Product{% endif %} | Precious Honey
+{% endblock %}
+
+{% block content %}
+
+{% if product.pk and request.user|has_app_perm:"products.update" or not product.pk and request.user|has_app_perm:"products.create" %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+
+    {% if request.user|has_app_perm:"products.view" %}
+    <li class="breadcrumb-item">
+      <a href="{% url 'web:product_list' %}">Products</a>
+    </li>
+    {% endif %}
+
+    <li class="breadcrumb-item text-primary" aria-current="page">
+      {% if product.pk %}Edit Product{% else %}New Product{% endif %}
+    </li>
+  </ol>
+
+  <div class="ms-auto d-lg-flex d-none flex-row">
+    {% if request.user|has_app_perm:"products.view" %}
+    <a href="{% url 'web:product_list' %}" class="btn btn-sm btn-outline-secondary">
+      <i class="ri-arrow-left-line me-1"></i>
+      Back to Products
+    </a>
+    {% endif %}
+  </div>
+</div>
+
+
+<div class="app-body">
+
+  <div class="row justify-content-center">
+    <div class="col-xl-8 col-lg-9 col-md-11">
+
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-warning text-dark d-flex align-items-center justify-content-between">
+          <div>
+            <h5 class="card-title mb-0 fw-bold">
+              {% if product.pk %}
+                <i class="ri-edit-box-line me-1"></i>
+                Edit Product
+              {% else %}
+                <i class="ri-add-circle-line me-1"></i>
+                New Product
+              {% endif %}
+            </h5>
+            <small class="text-dark">
+              {% if product.pk %}
+                Update product details and stock information.
+              {% else %}
+                Add a new product into the system.
+              {% endif %}
+            </small>
+          </div>
+
+          {% if request.user|has_app_perm:"products.view" %}
+          <a href="{% url 'web:product_list' %}" class="btn btn-sm btn-dark">
+            <i class="ri-arrow-left-line me-1"></i>
+            Back
+          </a>
+          {% endif %}
+        </div>
+
+        <div class="card-body">
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+              {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <div class="row g-3">
+              {% for field in form %}
+              <div class="col-md-6">
+                <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+                  {{ field.label }}
+                  {% if field.field.required %}
+                    <span class="text-danger">*</span>
+                  {% endif %}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                <div class="form-text">
+                  {{ field.help_text }}
+                </div>
+                {% endif %}
+
+                {% for error in field.errors %}
+                <div class="text-danger small mt-1">
+                  {{ error }}
+                </div>
+                {% endfor %}
+              </div>
+              {% endfor %}
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              {% if request.user|has_app_perm:"products.view" %}
+              <a href="{% url 'web:product_list' %}" class="btn btn-outline-secondary">
+                <i class="ri-close-line me-1"></i>
+                Cancel
+              </a>
+              {% else %}
+              <a href="{% url 'web:home' %}" class="btn btn-outline-secondary">
+                <i class="ri-close-line me-1"></i>
+                Cancel
+              </a>
+              {% endif %}
+
+              <button type="submit" class="btn btn-warning text-dark fw-semibold">
+                <i class="ri-save-3-line me-1"></i>
+                {% if product.pk %}Update Product{% else %}Save Product{% endif %}
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+<style>
+  .app-body form input,
+  .app-body form select,
+  .app-body form textarea {
+    display: block;
+    width: 100%;
+    padding: .55rem .75rem;
+    font-size: .95rem;
+    line-height: 1.5;
+    color: #111827;
+    background-color: #fff;
+    border: 1px solid #d9dee3;
+    border-radius: .45rem;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+  }
+
+  .app-body form input:focus,
+  .app-body form select:focus,
+  .app-body form textarea:focus {
+    border-color: #f59e0b;
+    outline: 0;
+    box-shadow: 0 0 0 .2rem rgba(245, 158, 11, .18);
+  }
+
+  .app-body form input[type="checkbox"] {
+    width: auto;
+    display: inline-block;
+    margin-right: .4rem;
+  }
+</style>
+
+{% else %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+    <li class="breadcrumb-item text-danger" aria-current="page">
+      No Access
+    </li>
+  </ol>
+</div>
+
+<div class="app-body">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+      <i class="ri-shield-cross-line display-4 text-danger"></i>
+
+      {% if product.pk %}
+        <h4 class="mt-3">You do not have permission to update products.</h4>
+        <p class="text-muted mb-0">
+          Required permission: <code>products.update</code>
+        </p>
+      {% else %}
+        <h4 class="mt-3">You do not have permission to create products.</h4>
+        <p class="text-muted mb-0">
+          Required permission: <code>products.create</code>
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

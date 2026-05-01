@@ -1,0 +1,347 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% load app_permissions %}
+
+{% block title %}Start Purchase | Precious Honey{% endblock %}
+
+{% block content %}
+
+{% if request.user|has_app_perm:"purchases.create" %}
+
+<!-- App hero header starts -->
+<div class="app-hero-header d-flex align-items-center">
+
+  <!-- Breadcrumb starts -->
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+
+    {% if request.user|has_app_perm:"purchases.view" %}
+    <li class="breadcrumb-item">
+      <a href="{% url 'web:purchase_search' %}">Purchases</a>
+    </li>
+    {% endif %}
+
+    <li class="breadcrumb-item text-primary" aria-current="page">
+      Start Purchase
+    </li>
+  </ol>
+  <!-- Breadcrumb ends -->
+
+  <div class="ms-auto d-lg-flex d-none flex-row">
+    <div class="d-flex flex-row gap-1 day-sorting">
+
+      {% if request.user|has_app_perm:"purchases.view" %}
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'web:purchase_search' %}">
+        <i class="ri-search-line me-1"></i>
+        Search Farmer
+      </a>
+      {% endif %}
+
+      {% if request.user|has_app_perm:"purchases.reports.view" %}
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'web:purchase_report_overall_default' %}">
+        <i class="ri-file-chart-line me-1"></i>
+        Purchase Report
+      </a>
+      {% endif %}
+
+      <button class="btn btn-sm btn-primary">
+        <i class="ri-shopping-bag-3-line me-1"></i>
+        New Purchase
+      </button>
+
+    </div>
+  </div>
+
+</div>
+<!-- App hero header ends -->
+
+
+<!-- App body starts -->
+<div class="app-body">
+
+  <div class="row gx-3">
+    <div class="col-12">
+
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-warning text-dark d-flex align-items-center justify-content-between">
+          <div>
+            <h5 class="card-title mb-0 fw-bold">
+              <i class="ri-shopping-cart-2-line me-1"></i>
+              Start Purchase for {{ farmer.first_name }} {{ farmer.last_name }}
+            </h5>
+            <small class="text-dark">
+              Add product items, barcode, quantity and unit price for this farmer purchase.
+            </small>
+          </div>
+
+          {% if request.user|has_app_perm:"purchases.view" %}
+          <a class="btn btn-sm btn-dark" href="{% url 'web:purchase_search' %}">
+            <i class="ri-arrow-left-line me-1"></i>
+            Search another farmer
+          </a>
+          {% endif %}
+        </div>
+
+        <div class="card-body">
+
+          <form method="post" class="mt-2" novalidate>
+            {% csrf_token %}
+            {{ formset.management_form }}
+
+            {% if formset.non_form_errors %}
+              <div class="alert alert-danger mb-3">
+                {{ formset.non_form_errors }}
+              </div>
+            {% endif %}
+
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle" id="purchase-table">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 28%">Barcode</th>
+                    <th style="width: 32%">Product</th>
+                    <th style="width: 15%">Quantity</th>
+                    <th style="width: 15%">Unit Price</th>
+                    <th style="width: 10%" class="text-center">Remove</th>
+                  </tr>
+                </thead>
+
+                <tbody id="form-area">
+                  {% for form in formset %}
+                    <tr class="form-row">
+                      {{ form.id }}
+
+                      <td>
+                        {{ form.barcode_data }}
+                        {% for e in form.barcode_data.errors %}
+                          <div class="text-danger small mt-1">{{ e }}</div>
+                        {% endfor %}
+                      </td>
+
+                      <td>
+                        {{ form.product_name }}
+                        {% for e in form.product_name.errors %}
+                          <div class="text-danger small mt-1">{{ e }}</div>
+                        {% endfor %}
+                      </td>
+
+                      <td>
+                        {{ form.quantity }}
+                        {% for e in form.quantity.errors %}
+                          <div class="text-danger small mt-1">{{ e }}</div>
+                        {% endfor %}
+                      </td>
+
+                      <td>
+                        {{ form.unit_price }}
+                        {% for e in form.unit_price.errors %}
+                          <div class="text-danger small mt-1">{{ e }}</div>
+                        {% endfor %}
+                      </td>
+
+                      <td class="text-center">
+                        {% if form.DELETE %}
+                          {{ form.DELETE.as_hidden }}
+                        {% endif %}
+
+                        <button type="button"
+                                class="btn btn-sm btn-danger remove-form"
+                                title="Remove row">
+                          <i class="ri-close-line"></i>
+                        </button>
+                      </td>
+                    </tr>
+
+                    {% for e in form.non_field_errors %}
+                      <tr>
+                        <td colspan="5">
+                          <div class="alert alert-danger mb-2">
+                            {{ e }}
+                          </div>
+                        </td>
+                      </tr>
+                    {% endfor %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-between mt-3">
+
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="add-form" class="btn btn-outline-primary">
+                  <i class="ri-add-circle-line me-1"></i>
+                  Add Another Item
+                </button>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+
+                {% if request.user|has_app_perm:"purchases.view" %}
+                <a href="{% url 'web:purchase_search' %}" class="btn btn-outline-secondary">
+                  <i class="ri-close-line me-1"></i>
+                  Cancel
+                </a>
+                {% else %}
+                <a href="{% url 'web:home' %}" class="btn btn-outline-secondary">
+                  <i class="ri-close-line me-1"></i>
+                  Cancel
+                </a>
+                {% endif %}
+
+                <button type="submit"
+                        name="action"
+                        value="save_finish"
+                        class="btn btn-primary"
+                        id="save-btn">
+                  <i class="ri-save-3-line me-1"></i>
+                  Save & Review
+                </button>
+
+              </div>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<!-- App body ends -->
+
+
+{# --------- Template row kwa kuongeza item mpya --------- #}
+<script type="text/template" id="empty-form-template">
+<tr class="form-row">
+  <td>{{ formset.empty_form.barcode_data|safe }}</td>
+  <td>{{ formset.empty_form.product_name|safe }}</td>
+  <td>{{ formset.empty_form.quantity|safe }}</td>
+  <td>{{ formset.empty_form.unit_price|safe }}</td>
+  <td class="text-center">
+    <button type="button" class="btn btn-sm btn-danger remove-form" title="Remove row">
+      <i class="ri-close-line"></i>
+    </button>
+  </td>
+</tr>
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const formArea = document.getElementById("form-area");
+  const addBtn = document.getElementById("add-form");
+
+  // IMPORTANT: prefix = "items" → id_items-TOTAL_FORMS
+  const totalForms = document.getElementById("id_items-TOTAL_FORMS");
+  let formIdx = parseInt(totalForms?.value || "0", 10);
+
+  function buildRowHtml(index) {
+    let tmpl = document.getElementById("empty-form-template").innerHTML;
+    return tmpl.replace(/__prefix__/g, String(index));
+  }
+
+  // Auto-ongeza row 1 kama hakuna forms kabisa
+  if (formIdx === 0) {
+    formArea.insertAdjacentHTML("beforeend", buildRowHtml(0));
+    formIdx = 1;
+    totalForms.value = "1";
+  }
+
+  // Ongeza row mpya
+  addBtn?.addEventListener("click", function() {
+    formArea.insertAdjacentHTML("beforeend", buildRowHtml(formIdx));
+    formIdx += 1;
+    totalForms.value = String(formIdx);
+  });
+
+  // Futa row
+  formArea.addEventListener("click", function(e) {
+    const removeBtn = e.target.closest(".remove-form");
+    if (!removeBtn) return;
+
+    const row = removeBtn.closest(".form-row");
+    const deleteField = row.querySelector('input[name$="-DELETE"]');
+
+    if (deleteField) {
+      if (deleteField.type === "checkbox") {
+        deleteField.checked = true;
+      } else {
+        deleteField.value = "on";
+      }
+      row.style.display = "none";
+    } else {
+      row.remove();
+      formIdx = Math.max(0, formIdx - 1);
+      totalForms.value = String(formIdx);
+    }
+  });
+
+  // UX: epuka double submit
+  document.addEventListener("submit", function() {
+    const btn = document.getElementById("save-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ri-loader-4-line me-1"></i> Saving...';
+    }
+  });
+});
+</script>
+
+<style>
+  #purchase-table input,
+  #purchase-table select,
+  #purchase-table textarea {
+    width: 100%;
+    display: block;
+    padding: .5rem .65rem;
+    border: 1px solid #d9dee3;
+    border-radius: .45rem;
+    background-color: #fff;
+  }
+
+  #purchase-table input:focus,
+  #purchase-table select:focus,
+  #purchase-table textarea:focus {
+    border-color: #f59e0b;
+    outline: 0;
+    box-shadow: 0 0 0 .2rem rgba(245, 158, 11, .15);
+  }
+</style>
+
+{% else %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+    <li class="breadcrumb-item text-danger" aria-current="page">
+      No Access
+    </li>
+  </ol>
+</div>
+
+<div class="app-body">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+      <i class="ri-shield-cross-line display-4 text-danger"></i>
+      <h4 class="mt-3">You do not have permission to create purchases.</h4>
+      <p class="text-muted mb-0">
+        Required permission: <code>purchases.create</code>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

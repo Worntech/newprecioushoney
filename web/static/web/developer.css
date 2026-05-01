@@ -1,0 +1,45 @@
+.dev-page .dev-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(0, 0, 0, .08)
+}
+
+.dev-link {
+    text-decoration: none
+}
+
+.dev-link i {
+    margin-right: .25rem
+}
+
+.stat-card .stat-icon {
+    font-size: 1.6rem;
+    opacity: .7
+}
+
+.stat-label {
+    font-size: .8rem;
+    color: #6c757d
+}
+
+.stat-value {
+    font-size: 1.1rem;
+    font-weight: 600
+}
+
+.dev-chip {
+    background: #f6f7f9;
+    border: 1px solid #e6e7eb;
+    color: #333;
+    margin: .15rem .2rem .15rem 0
+}
+
+.dev-product .product-logo i {
+    font-size: 1.6rem
+}
+
+.dev-hero {
+    background: linear-gradient(180deg, #ffffff, #f8fafc)
+}

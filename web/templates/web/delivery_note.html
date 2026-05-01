@@ -1,0 +1,358 @@
+{% load static %}
+{% load app_permissions %}
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Delivery Note #{{ order.id }}</title>
+
+  {% include "web/_doc_style.html" %}
+
+  <style>
+    .invoice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #fbbf24;
+      padding-bottom: 8px;
+    }
+
+    .company-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .company-info img {
+      height: 60px;
+      width: auto;
+    }
+
+    .company-text h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .company-text .tagline {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .muted {
+      color: #666;
+      font-size: 13px;
+    }
+
+    table.invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    .invoice-table thead {
+      background: #fbbf24;
+      color: #fff;
+    }
+
+    .invoice-table th,
+    .invoice-table td {
+      border: 1px solid #ddd;
+      padding: 8px 10px;
+    }
+
+    .invoice-table th {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .invoice-table td.right,
+    .invoice-table th.right {
+      text-align: right;
+    }
+
+    .invoice-table tbody tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .sig-card {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 12px;
+      min-height: 120px;
+    }
+
+    .sig-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 6px 14px;
+      border: 1px solid #ccc;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .btn.primary {
+      background: #fbbf24;
+      color: #fff;
+      border-color: #f59e0b;
+    }
+
+    .btn.danger {
+      background: #dc3545;
+      color: #fff;
+      border-color: #dc3545;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .no-access {
+      max-width: 680px;
+      margin: 80px auto;
+      border: 1px solid #f3c2c2;
+      background: #fff5f5;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      color: #7f1d1d;
+    }
+
+    @media print {
+      .actions {
+        display: none;
+      }
+
+      body {
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+{% if request.user|has_app_perm:"orders.documents.view" %}
+
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="invoice-header">
+    <div class="company-info">
+      <img src="{% static 'web/images/logo6.jpg' %}" alt="Precious Honey Logo">
+      <div class="company-text">
+        <h2>Precious Honey Services</h2>
+        <div class="tagline">Get the Best for Good Health</div>
+      </div>
+    </div>
+
+    <div class="muted">
+      <strong>Delivery Note</strong><br>
+      DN #: {{ order.id }}<br>
+      Date: {{ today|date:"d M Y H:i" }}
+    </div>
+  </div>
+
+  <!-- Title -->
+  <div class="center" style="margin-bottom: 16px;">
+    <h2 style="margin:0; color:#333;">DELIVERY NOTE</h2>
+    <div class="muted">Order Delivery Confirmation Document</div>
+  </div>
+
+  <!-- Deliver To / Reference -->
+  <div class="row" style="margin-bottom:12px;">
+    <div class="col-6 card">
+      <div class="body">
+        <strong>Deliver To</strong><br>
+        {{ order.customer.name }}<br>
+
+        {% if order.customer.company_name %}
+          {{ order.customer.company_name }}<br>
+        {% endif %}
+
+        {% if order.customer.phone %}
+          Phone: {{ order.customer.phone }}<br>
+        {% endif %}
+
+        {% if order.customer.email %}
+          Email: {{ order.customer.email }}<br>
+        {% endif %}
+
+        {% if order.customer.address_line1 %}
+          {{ order.customer.address_line1 }}<br>
+        {% endif %}
+
+        {% if order.customer.city or order.customer.region %}
+          {{ order.customer.city|default:"" }}{% if order.customer.city and order.customer.region %}, {% endif %}{{ order.customer.region|default:"" }}<br>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-6 card">
+      <div class="body">
+        <strong>Reference</strong><br>
+        Order #: {{ order.id }}<br>
+
+        Status:
+        {% if order.status == "paid" or order.status == "Paid" %}
+          <span class="badge badge-success">{{ order.status|title }}</span>
+        {% elif order.status == "pending" or order.status == "Pending" %}
+          <span class="badge badge-warning">{{ order.status|title }}</span>
+        {% elif order.status == "cancelled" or order.status == "Cancelled" %}
+          <span class="badge badge-danger">{{ order.status|title }}</span>
+        {% else %}
+          <span class="badge badge-secondary">{{ order.status|title }}</span>
+        {% endif %}
+        <br>
+
+        {% if order.created_at %}
+          Order Date: {{ order.created_at|date:"d M Y H:i" }}<br>
+        {% endif %}
+
+        {% if order.notes %}
+          Notes: {{ order.notes }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Items Table -->
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th style="width: 55%;">Product</th>
+        <th class="right" style="width: 15%;">Qty</th>
+        <th style="width: 30%;">Remarks</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for i in order.items.all %}
+      <tr>
+        <td>{{ i.product.name }}</td>
+        <td class="right">{{ i.quantity }}</td>
+        <td></td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="3" class="center muted">
+          No items found for this order.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Delivery Notes -->
+  <div class="card" style="margin-top:16px;">
+    <div class="body">
+      <strong>Delivery Confirmation</strong><br>
+      <span class="muted">
+        Goods listed above have been delivered in good condition unless otherwise stated in remarks.
+      </span>
+    </div>
+  </div>
+
+  <!-- Signatures -->
+  <div class="sig-grid">
+    <div class="sig-card">
+      <div class="sig-title">Delivered By</div>
+      <div style="height:55px;"></div>
+      <div class="muted">
+        Name: ___________________________<br><br>
+        Sign: ___________________________<br><br>
+        Date: ___________________________
+      </div>
+    </div>
+
+    <div class="sig-card">
+      <div class="sig-title">Received By</div>
+      <div style="height:55px;"></div>
+      <div class="muted">
+        Name: ___________________________<br><br>
+        Sign: ___________________________<br><br>
+        Date: ___________________________
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button class="btn" onclick="history.back()">← Back</button>
+    <button class="btn primary" onclick="window.print()">Print</button>
+  </div>
+
+</div>
+
+{% else %}
+
+<div class="no-access">
+  <h2>No Access</h2>
+  <p>You do not have permission to view delivery note documents.</p>
+  <p>Required permission: <code>orders.documents.view</code></p>
+  <div class="actions">
+    <button class="btn" onclick="history.back()">← Back</button>
+  </div>
+</div>
+
+{% endif %}
+
+</body>
+</html>

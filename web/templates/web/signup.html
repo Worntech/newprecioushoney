@@ -1,0 +1,457 @@
+{% extends 'web/base.html' %}
+{% load static %}
+{% load app_permissions %}
+
+{% block title %}Staff Registration | Precious Honey{% endblock %}
+
+{% block content %}
+
+{% if request.user|has_app_perm:"users.create" %}
+
+<div class="app-hero-header d-flex align-items-center">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+            <a href="{% url 'web:home' %}">Home</a>
+        </li>
+
+        {% if request.user|has_app_perm:"users.view" %}
+        <li class="breadcrumb-item">
+            <a href="{% url 'web:allstaff' %}">Staff</a>
+        </li>
+        {% endif %}
+
+        <li class="breadcrumb-item text-primary" aria-current="page">
+            Register Staff
+        </li>
+    </ol>
+
+    <div class="ms-auto d-lg-flex d-none flex-row">
+        <div class="d-flex flex-row gap-1 day-sorting">
+            {% if request.user|has_app_perm:"users.view" %}
+            <a href="{% url 'web:allstaff' %}" class="btn btn-sm btn-outline-secondary">
+                <i class="ri-arrow-left-line me-1"></i>
+                Back to Staff
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<div class="app-body">
+
+    {% if messages %}
+    <div class="mb-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'web:signup' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="row gx-3">
+            <div class="col-xl-12">
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div>
+                            <h5 class="card-title mb-0">
+                                <i class="ri-user-add-line me-1 text-warning"></i>
+                                Staff Registration
+                            </h5>
+                            <small class="text-muted">
+                                Register staff account and assign role/designation.
+                            </small>
+                        </div>
+
+                        {% if roles %}
+                        <span class="badge bg-primary-subtle text-primary">
+                            {{ roles|length }} active role(s)
+                        </span>
+                        {% else %}
+                        <span class="badge bg-danger-subtle text-danger">
+                            No active roles found
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="card-body">
+
+                        {% if not roles %}
+                        <div class="alert alert-warning">
+                            <strong>No roles found.</strong>
+                            Please run <code>python manage.py seed_access</code> first, then try again.
+                        </div>
+                        {% endif %}
+
+                        <div class="custom-tabs-container">
+
+                            <ul class="nav nav-tabs" id="customTab2" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active"
+                                       id="tab-oneA"
+                                       data-bs-toggle="tab"
+                                       href="#oneA"
+                                       role="tab"
+                                       aria-controls="oneA"
+                                       aria-selected="true">
+                                        <i class="ri-briefcase-4-line me-1"></i>
+                                        Staff Information
+                                    </a>
+                                </li>
+
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link"
+                                       id="tab-fourA"
+                                       data-bs-toggle="tab"
+                                       href="#fourA"
+                                       role="tab"
+                                       aria-controls="fourA"
+                                       aria-selected="false">
+                                        <i class="ri-lock-password-line me-1"></i>
+                                        Account Details
+                                    </a>
+                                </li>
+                            </ul>
+
+
+                            <div class="tab-content pt-4">
+
+                                <div class="tab-pane fade show active" id="oneA" role="tabpanel" aria-labelledby="tab-oneA">
+
+                                    <div class="row gx-3">
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="first_name">
+                                                    First Name <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       name="first_name"
+                                                       id="first_name"
+                                                       class="form-control"
+                                                       placeholder="Enter First Name"
+                                                       value="{{ request.POST.first_name|default:'' }}"
+                                                       required>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="middle_name">
+                                                    Middle Name
+                                                </label>
+                                                <input type="text"
+                                                       name="middle_name"
+                                                       id="middle_name"
+                                                       class="form-control"
+                                                       placeholder="Enter Middle Name"
+                                                       value="{{ request.POST.middle_name|default:'' }}">
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="last_name">
+                                                    Last Name <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       name="last_name"
+                                                       id="last_name"
+                                                       class="form-control"
+                                                       placeholder="Enter Last Name"
+                                                       value="{{ request.POST.last_name|default:'' }}"
+                                                       required>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="gender">
+                                                    Gender <span class="text-danger">*</span>
+                                                </label>
+                                                <select name="gender" id="gender" class="form-select" required>
+                                                    <option value="">Select Gender</option>
+                                                    <option value="male" {% if request.POST.gender == 'male' %}selected{% endif %}>Male</option>
+                                                    <option value="female" {% if request.POST.gender == 'female' %}selected{% endif %}>Female</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="village">
+                                                    Village / Street <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       name="village"
+                                                       id="village"
+                                                       class="form-control"
+                                                       placeholder="Enter Village / Street"
+                                                       value="{{ request.POST.village|default:'' }}"
+                                                       required>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="ward">
+                                                    Ward <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       name="ward"
+                                                       id="ward"
+                                                       class="form-control"
+                                                       placeholder="Enter Ward"
+                                                       value="{{ request.POST.ward|default:'' }}"
+                                                       required>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="district">
+                                                    District <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       name="district"
+                                                       id="district"
+                                                       class="form-control"
+                                                       placeholder="Enter District"
+                                                       value="{{ request.POST.district|default:'' }}"
+                                                       required>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="region">
+                                                    Region <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       name="region"
+                                                       id="region"
+                                                       class="form-control"
+                                                       placeholder="Enter Region"
+                                                       value="{{ request.POST.region|default:'' }}"
+                                                       required>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="role">
+                                                    Role / Designation <span class="text-danger">*</span>
+                                                </label>
+
+                                                <select name="role" id="role" class="form-select" required>
+                                                    <option value="">Select role/designation</option>
+
+                                                    {% for role in roles %}
+                                                    <option value="{{ role.id }}" {% if request.POST.role|stringformat:"s" == role.id|stringformat:"s" %}selected{% endif %}>
+                                                        {{ role.name }}
+                                                    </option>
+                                                    {% endfor %}
+                                                </select>
+
+                                                <small class="text-muted">
+                                                    This role will also become the staff designation.
+                                                </small>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="mobile">
+                                                    Mobile Number <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       name="mobile"
+                                                       id="mobile"
+                                                       class="form-control"
+                                                       placeholder="Enter Mobile Number"
+                                                       value="{{ request.POST.mobile|default:'' }}"
+                                                       required>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="nin_number">
+                                                    NIN Number
+                                                </label>
+                                                <input type="text"
+                                                       name="nin_number"
+                                                       id="nin_number"
+                                                       class="form-control"
+                                                       placeholder="Enter NIN Number"
+                                                       value="{{ request.POST.nin_number|default:'' }}">
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="postal_code">
+                                                    Postal Code
+                                                </label>
+                                                <input type="text"
+                                                       name="postal_code"
+                                                       id="postal_code"
+                                                       class="form-control"
+                                                       placeholder="Enter Postal Code"
+                                                       value="{{ request.POST.postal_code|default:'' }}">
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="tab-pane fade" id="fourA" role="tabpanel" aria-labelledby="tab-fourA">
+
+                                    <div class="row gx-3">
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="username">
+                                                    Username <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       name="username"
+                                                       id="username"
+                                                       class="form-control"
+                                                       placeholder="Enter Username"
+                                                       value="{{ request.POST.username|default:'' }}"
+                                                       required>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="email">
+                                                    Email <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="email"
+                                                       name="email"
+                                                       id="email"
+                                                       class="form-control"
+                                                       placeholder="Enter Email"
+                                                       value="{{ request.POST.email|default:'' }}"
+                                                       required>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="profile_picture">
+                                                    Profile Picture
+                                                </label>
+                                                <input type="file"
+                                                       name="profile_picture"
+                                                       id="profile_picture"
+                                                       class="form-control"
+                                                       accept="image/*">
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="password">
+                                                    Password <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="password"
+                                                       name="password"
+                                                       id="password"
+                                                       class="form-control"
+                                                       placeholder="Enter Password"
+                                                       required>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="password2">
+                                                    Confirm Password <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="password"
+                                                       name="password2"
+                                                       id="password2"
+                                                       class="form-control"
+                                                       placeholder="Confirm Password"
+                                                       required>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+                            {% if request.user|has_app_perm:"users.view" %}
+                            <a href="{% url 'web:allstaff' %}" class="btn btn-outline-secondary">
+                                <i class="ri-arrow-left-line me-1"></i>
+                                Cancel
+                            </a>
+                            {% else %}
+                            <a href="{% url 'web:home' %}" class="btn btn-outline-secondary">
+                                <i class="ri-arrow-left-line me-1"></i>
+                                Cancel
+                            </a>
+                            {% endif %}
+
+                            <button type="submit" class="btn btn-warning text-dark fw-semibold" {% if not roles %}disabled{% endif %}>
+                                <i class="ri-user-add-line me-1"></i>
+                                Register Staff
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+</div>
+
+{% else %}
+
+<div class="app-body">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body text-center py-5">
+            <i class="ri-shield-cross-line display-4 text-danger"></i>
+            <h4 class="mt-3">You do not have permission to register staff.</h4>
+            <p class="text-muted mb-0">
+                Required permission: <code>users.create</code>
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

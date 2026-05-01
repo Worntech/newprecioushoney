@@ -1,0 +1,185 @@
+{% extends 'web/base.html' %}
+{% load static %}
+{% load app_permissions %}
+
+{% block title %}Remove Asset | Precious Honey{% endblock %}
+
+{% block content %}
+
+{% if request.user|has_app_perm:"assets.remove" %}
+
+<div class="app-hero-header d-flex align-items-center">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+            <a href="{% url 'web:home' %}">Home</a>
+        </li>
+
+        {% if request.user|has_app_perm:"assets.view" %}
+        <li class="breadcrumb-item">
+            <a href="{% url 'web:allasset' %}">Assets</a>
+        </li>
+        {% endif %}
+
+        <li class="breadcrumb-item text-primary" aria-current="page">
+            Remove Asset
+        </li>
+    </ol>
+
+    <div class="ms-auto d-lg-flex d-none flex-row">
+        <div class="d-flex flex-row gap-1 day-sorting">
+            {% if request.user|has_app_perm:"assets.view" %}
+            <a href="{% url 'web:allasset' %}" class="btn btn-sm btn-outline-secondary">
+                <i class="ri-arrow-left-line me-1"></i>
+                All Assets
+            </a>
+            {% endif %}
+
+            {% if request.user|has_app_perm:"assets.view_removed" %}
+            <a href="{% url 'web:removed_asset' %}" class="btn btn-sm btn-outline-danger">
+                <i class="ri-delete-bin-6-line me-1"></i>
+                Removed Assets
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<div class="app-body">
+
+    {% if messages %}
+    <div class="mb-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="row gx-3">
+        <div class="col-xl-12">
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div>
+                        <h5 class="card-title mb-0">
+                            <i class="ri-delete-bin-6-line me-1 text-danger"></i>
+                            Remove Assets
+                        </h5>
+                        <small class="text-muted">
+                            This will mark selected asset records as disposed/removed.
+                        </small>
+                    </div>
+
+                    <span class="badge bg-danger-subtle text-danger">
+                        Removal Action
+                    </span>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST" action="{% url 'web:remove_asset' %}">
+                        {% csrf_token %}
+
+                        <div class="alert alert-warning">
+                            <strong>Important:</strong>
+                            This does not create a new asset. It marks existing asset records as removed/disposed.
+                        </div>
+
+                        <div class="row gx-3">
+
+                            <div class="col-xxl-4 col-lg-5 col-sm-12">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="category">
+                                        Asset Category <span class="text-danger">*</span>
+                                    </label>
+
+                                    <select name="category" id="category" class="form-select" required>
+                                        <option value="">Select asset category</option>
+
+                                        {% for value,label in categories %}
+                                        <option value="{{ value }}">
+                                            {{ label }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+
+                                    <small class="text-muted">
+                                        Select the category you want to remove from available assets.
+                                    </small>
+                                </div>
+                            </div>
+
+
+                            <div class="col-xxl-3 col-lg-4 col-sm-12">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="quantity">
+                                        Quantity <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="number"
+                                           name="quantity"
+                                           id="quantity"
+                                           class="form-control"
+                                           placeholder="Enter quantity"
+                                           min="1"
+                                           step="1"
+                                           required>
+
+                                    <small class="text-muted">
+                                        Number of assets to mark as removed.
+                                    </small>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+                            {% if request.user|has_app_perm:"assets.view" %}
+                            <a href="{% url 'web:allasset' %}" class="btn btn-outline-secondary">
+                                <i class="ri-close-line me-1"></i>
+                                Cancel
+                            </a>
+                            {% else %}
+                            <a href="{% url 'web:home' %}" class="btn btn-outline-secondary">
+                                <i class="ri-close-line me-1"></i>
+                                Cancel
+                            </a>
+                            {% endif %}
+
+                            <button type="submit" class="btn btn-danger">
+                                <i class="ri-delete-bin-6-line me-1"></i>
+                                Remove Asset
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="app-body">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body text-center py-5">
+            <i class="ri-shield-cross-line display-4 text-danger"></i>
+            <h4 class="mt-3">You do not have permission to remove assets.</h4>
+            <p class="text-muted mb-0">
+                Required permission: <code>assets.remove</code>
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

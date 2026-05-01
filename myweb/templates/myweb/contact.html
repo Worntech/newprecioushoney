@@ -1,0 +1,622 @@
+{% extends 'myweb/base1.html' %}
+{% load static %}
+
+{% block title %}Contact Precious Honey{% endblock %}
+{% block meta_description %}
+Contact Precious Honey Services in Njombe, Tanzania for retail and wholesale honey orders, beekeeper partnerships, and business inquiries.
+{% endblock %}
+
+{% block content %}
+
+<style>
+  /* ================================
+     PRECIOUS HONEY – CONTACT PAGE
+     ================================ */
+  .ph-contact-page {
+    --ph-primary: #F1AD1D;
+    --ph-primary-dark: #d69412;
+    --ph-dark: #1F412F;
+    --ph-cream: #FEF0D3;
+    --ph-muted: #E5E4E3;
+    --ph-black: #000000;
+    --ph-white: #ffffff;
+    --ph-text: #565656;
+    --ph-border: #ececec;
+    --ph-soft: #fff9ef;
+    --ph-soft-green: #f5faf7;
+    --ph-radius-lg: 24px;
+    --ph-radius-md: 18px;
+    --ph-radius-pill: 999px;
+    --ph-shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.14);
+    --ph-shadow-subtle: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+    background:
+      radial-gradient(circle at top left, rgba(241, 173, 29, 0.12), transparent 60%),
+      radial-gradient(circle at bottom right, rgba(31, 65, 47, 0.18), transparent 60%),
+      var(--ph-cream);
+    min-height: 100vh;
+    padding: 2.5rem 0 3.5rem;
+    color: var(--ph-dark);
+  }
+
+  .ph-contact-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .ph-contact-page a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ph-contact-page a:hover {
+    text-decoration: none;
+  }
+
+  /* ================================
+     GENERIC ELEMENTS
+     ================================ */
+  .ph-contact-section {
+    margin-top: 2.4rem;
+  }
+
+  .ph-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .ph-grid-2 {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .ph-card {
+    background: #ffffff;
+    border-radius: var(--ph-radius-lg);
+    padding: 1.7rem 1.6rem;
+    box-shadow: var(--ph-shadow-subtle);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ph-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(241, 173, 29, 0.18), transparent 55%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  .ph-card:hover::before {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .ph-sec-head {
+    text-align: center;
+    margin-bottom: 1.8rem;
+  }
+
+  .ph-sec-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.18rem 0.8rem;
+    border-radius: var(--ph-radius-pill);
+    background: rgba(31, 65, 47, 0.06);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+
+  .ph-sec-eyebrow i {
+    color: var(--ph-primary);
+  }
+
+  .ph-sec-title {
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+    color: var(--ph-dark);
+  }
+
+  .ph-sec-subtitle {
+    max-width: 34rem;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    color: rgba(0, 0, 0, 0.78);
+  }
+
+  /* ================================
+     BUTTONS FIXED
+     ================================ */
+  .ph-btn,
+  a.ph-btn,
+  button.ph-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: var(--ph-radius-pill);
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    text-decoration: none !important;
+  }
+
+  .ph-btn i,
+  a.ph-btn i,
+  button.ph-btn i {
+    color: inherit !important;
+  }
+
+  .ph-btn-primary,
+  a.ph-btn-primary,
+  button.ph-btn-primary {
+    background: linear-gradient(135deg, #F1AD1D, #D58F08) !important;
+    color: #1F412F !important;
+    box-shadow: 0 12px 30px rgba(241, 173, 29, 0.5);
+  }
+
+  .ph-btn-primary:hover,
+  a.ph-btn-primary:hover,
+  button.ph-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 40px rgba(241, 173, 29, 0.6);
+    color: #1F412F !important;
+  }
+
+  .ph-btn-outline,
+  a.ph-btn-outline,
+  button.ph-btn-outline {
+    background: rgba(255, 255, 255, 0.96) !important;
+    color: #1F412F !important;
+    border: 1px solid rgba(31, 65, 47, 0.22) !important;
+    box-shadow: var(--ph-shadow-subtle);
+  }
+
+  .ph-btn-outline:hover,
+  a.ph-btn-outline:hover,
+  button.ph-btn-outline:hover {
+    background: #FEF0D3 !important;
+    transform: translateY(-1px);
+    box-shadow: var(--ph-shadow-subtle);
+    color: #1F412F !important;
+  }
+
+  .ph-hero-actions a,
+  .ph-form-footer button {
+    text-decoration: none !important;
+  }
+
+  /* ================================
+     HERO
+     ================================ */
+  .ph-contact-hero {
+    margin-bottom: 1rem;
+  }
+
+  .ph-contact-hero-card {
+    border-radius: 30px;
+    padding: 1.9rem 1.7rem;
+    background: linear-gradient(135deg, #1F412F, #0F2118);
+    color: #FEF0D3;
+    box-shadow: var(--ph-shadow-soft);
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  @media (min-width: 900px) {
+    .ph-contact-hero-card {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: center;
+      padding: 2rem 2.1rem;
+    }
+  }
+
+  .ph-hero-title {
+    font-size: clamp(2rem, 3vw + 1.3rem, 2.6rem);
+    margin: 0.3rem 0 0.4rem;
+  }
+
+  .ph-hero-title span {
+    color: #F1AD1D;
+  }
+
+  .ph-hero-subtitle {
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: rgba(229, 228, 227, 0.92);
+    max-width: 32rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .ph-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.9rem;
+    border-radius: var(--ph-radius-pill);
+    background: rgba(254, 240, 211, 0.12);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #FEF0D3;
+  }
+
+  .ph-hero-eyebrow i {
+    color: var(--ph-primary);
+  }
+
+  .ph-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .ph-hero-meta {
+    margin-top: 0.85rem;
+    font-size: 0.84rem;
+    color: rgba(229, 228, 227, 0.85);
+  }
+
+  .ph-hero-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .ph-hero-meta i {
+    color: var(--ph-primary);
+  }
+
+  .ph-hero-side {
+    border-radius: 22px;
+    padding: 1.2rem 1.1rem;
+    background: rgba(0, 0, 0, 0.52);
+    border: 1px solid rgba(254, 240, 211, 0.2);
+    font-size: 0.88rem;
+  }
+
+  .ph-hero-side h3 {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: #FEF0D3;
+  }
+
+  .ph-hero-side p {
+    margin: 0.15rem 0;
+    line-height: 1.7;
+    color: rgba(229, 228, 227, 0.9);
+  }
+
+  .ph-hero-side p i {
+    margin-right: 0.4rem;
+    color: var(--ph-primary);
+  }
+
+  /* ================================
+     FORM & FIELDS
+     ================================ */
+  .ph-form-grid-2 {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .ph-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+  }
+
+  .ph-field label {
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.85);
+  }
+
+  .ph-contact-page input[type="text"],
+  .ph-contact-page input[type="email"],
+  .ph-contact-page textarea {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid rgba(31, 65, 47, 0.25);
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+    outline: none;
+    background: #ffffff;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+
+  .ph-contact-page textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  .ph-contact-page input[type="text"]:focus,
+  .ph-contact-page input[type="email"]:focus,
+  .ph-contact-page textarea:focus {
+    border-color: var(--ph-primary);
+    box-shadow: 0 0 0 1px rgba(241, 173, 29, 0.35);
+    background: #fffaf0;
+  }
+
+  .ph-form-footer {
+    margin-top: 1.1rem;
+    text-align: right;
+  }
+
+  /* ================================
+     CONTACT INFO
+     ================================ */
+  .ph-contact-info h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .ph-contact-info p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(0, 0, 0, 0.82);
+  }
+
+  .ph-contact-info p i {
+    margin-right: 0.4rem;
+    color: var(--ph-primary);
+  }
+
+  .ph-map-wrap {
+    margin-top: 0.9rem;
+    height: 230px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--ph-shadow-subtle);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .ph-contact-note {
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    color: rgba(0, 0, 0, 0.65);
+  }
+
+  /* ================================
+     ALERTS (DJANGO messages)
+     ================================ */
+  .ph-alert-wrapper {
+    margin-bottom: 1.4rem;
+  }
+
+  .ph-alert {
+    border-radius: 14px;
+    padding: 0.85rem 0.9rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .ph-alert i {
+    margin-top: 0.05rem;
+    font-size: 1.1rem;
+  }
+
+  .ph-alert-success {
+    background: #ecfdf3;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .ph-alert-success i {
+    color: #16a34a;
+  }
+
+  .ph-alert-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+
+  .ph-alert-error i {
+    color: #ef4444;
+  }
+
+  /* ================================
+     RESPONSIVE
+     ================================ */
+  @media (max-width: 900px) {
+    .ph-grid-2 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ph-contact-page {
+      padding-top: 2rem;
+    }
+
+    .ph-contact-hero-card {
+      padding: 1.7rem 1.5rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ph-form-grid-2 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ph-sec-title {
+      font-size: 1.6rem;
+    }
+
+    .ph-hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .ph-hero-actions .ph-btn,
+    .ph-form-footer .ph-btn {
+      width: 100%;
+    }
+
+    .ph-form-footer {
+      text-align: stretch;
+    }
+  }
+</style>
+
+<div class="ph-contact-page">
+  <div class="ph-contact-container">
+    <!-- HERO -->
+    <section class="ph-contact-hero">
+      <div class="ph-contact-hero-card">
+        <div>
+          <div class="ph-hero-eyebrow">
+            <i class="ri-mail-line"></i> Get in Touch
+          </div>
+          <h1 class="ph-hero-title">
+            Contact <span>Precious Honey</span>
+          </h1>
+          <p class="ph-hero-subtitle">
+            Reach out for retail and wholesale honey orders, beekeeper partnerships, or general questions about our products
+            and impact.
+          </p>
+          <div class="ph-hero-actions">
+            <a class="ph-btn ph-btn-primary" href="https://wa.me/255710891288" target="_blank" rel="noopener">
+              <i class="ri-whatsapp-line"></i> WhatsApp Orders
+            </a>
+            <a class="ph-btn ph-btn-outline" href="mailto:info@precious-honey.com">
+              <i class="ri-mail-send-line"></i> Email Us
+            </a>
+          </div>
+          <div class="ph-hero-meta">
+            <span><i class="ri-map-pin-line"></i> Njombe, Tanzania</span>
+          </div>
+        </div>
+
+        <div class="ph-hero-side">
+          <h3>Quick Contact Snapshot</h3>
+          <p><i class="ri-phone-line"></i> Call: <a href="tel:+255769400959">+255 769 400 959</a></p>
+          <p><i class="ri-whatsapp-line"></i> WhatsApp: <a href="https://wa.me/255710891288" target="_blank" rel="noopener">+255 710 891 288</a></p>
+          <p><i class="ri-mail-line"></i> Email: <a href="mailto:info@precious-honey.com">info@precious-honey.com</a></p>
+          <p><i class="ri-global-line"></i> Website: <a href="https://www.precious-honey.com" target="_blank" rel="noopener">www.precious-honey.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS -->
+    {% if messages %}
+      <div class="ph-alert-wrapper">
+        {% for message in messages %}
+          <div class="ph-alert {% if message.tags == 'success' %}ph-alert-success{% else %}ph-alert-error{% endif %}">
+            {% if message.tags == 'success' %}
+              <i class="ri-checkbox-circle-line"></i>
+            {% else %}
+              <i class="ri-error-warning-line"></i>
+            {% endif %}
+            <div>{{ message }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- MAIN CONTACT SECTION -->
+    <section class="ph-contact-section">
+      <div class="ph-sec-head">
+        <div class="ph-sec-eyebrow">
+          <i class="ri-chat-1-line"></i> Contact Form
+        </div>
+        <h2 class="ph-sec-title">Send Us a Message</h2>
+        <p class="ph-sec-subtitle">
+          Share your inquiry and we will respond as soon as possible with the details you need.
+        </p>
+      </div>
+
+      <div class="ph-grid ph-grid-2">
+        <!-- FORM -->
+        <div class="ph-card">
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="ph-form-grid-2">
+              <div class="ph-field">
+                <label for="{{ form.name.id_for_label }}">Full Name</label>
+                {{ form.name }}
+              </div>
+              <div class="ph-field">
+                <label for="{{ form.email.id_for_label }}">Email Address</label>
+                {{ form.email }}
+              </div>
+            </div>
+
+            <div class="ph-field" style="margin-top:1rem;">
+              <label for="{{ form.subject.id_for_label }}">Subject</label>
+              {{ form.subject }}
+            </div>
+
+            <div class="ph-field" style="margin-top:1rem;">
+              <label for="{{ form.message.id_for_label }}">Message</label>
+              {{ form.message }}
+            </div>
+
+            <div class="ph-form-footer">
+              <button type="submit" class="ph-btn ph-btn-primary">
+                <i class="ri-send-plane-line"></i> Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- CONTACT INFO COLUMN -->
+        <div class="ph-card ph-contact-info">
+          <h3>Company Contact Details</h3>
+          <p>
+            <i class="ri-map-pin-line"></i>
+            Joshoni Street, Mji Mwema Ward, Songea Off Road,<br>
+            P.O. Box 4125, Njombe — Tanzania
+          </p>
+          <p>
+            <i class="ri-phone-line"></i>
+            Call: <a href="tel:+255769400959">+255 769 400 959</a>
+          </p>
+          <p>
+            <i class="ri-mail-line"></i>
+            Email: <a href="mailto:info@precious-honey.com">info@precious-honey.com</a>
+          </p>
+          <p>
+            <i class="ri-global-line"></i>
+            Website: <a href="https://www.precious-honey.com" target="_blank" rel="noopener">www.precious-honey.com</a>
+          </p>
+
+          <div class="ph-map-wrap">
+            <iframe
+              title="Precious Honey — Njombe"
+              width="100%"
+              height="100%"
+              style="border:0"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Njombe,Tanzania&output=embed">
+            </iframe>
+          </div>
+
+          <p class="ph-contact-note">
+            For wholesale and institutional orders, you can contact us directly via email or WhatsApp with your expected
+            volumes and delivery location. We are happy to share tailored pricing and supply options.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+{% endblock %}

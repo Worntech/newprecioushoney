@@ -1,0 +1,359 @@
+{% extends 'myweb/base1.html' %}
+{% block title %}{{ title }} | Precious Honey{% endblock %}
+
+{% block content %}
+<style>
+  .ph-form-page{
+    --ph-primary:#F1AD1D;
+    --ph-primary-dark:#d69412;
+    --ph-dark:#1F412F;
+    --ph-cream:#FEF0D3;
+    --ph-muted:#E5E4E3;
+    --ph-black:#000000;
+    --ph-white:#ffffff;
+    --ph-text:#5b5b5b;
+    --ph-border:#ececec;
+    --ph-soft:#fff9ef;
+    --ph-soft-green:#f5faf7;
+    --ph-danger:#b42318;
+    --ph-radius-sm:14px;
+    --ph-radius:22px;
+    --ph-radius-lg:30px;
+    --ph-shadow-xs:0 6px 18px rgba(0,0,0,.04);
+    --ph-shadow-sm:0 10px 28px rgba(0,0,0,.06);
+    --ph-shadow:0 18px 50px rgba(0,0,0,.08);
+    color:var(--ph-black);
+  }
+
+  .ph-form-page *{box-sizing:border-box}
+  .ph-form-page a{text-decoration:none}
+
+  .ph-form-wrap{
+    max-width:920px;
+    margin:0 auto;
+  }
+
+  .ph-back{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:20px;
+    padding:11px 16px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid rgba(31,65,47,.14);
+    box-shadow:var(--ph-shadow-xs);
+    color:var(--ph-dark);
+    font-size:14px;
+    font-weight:800;
+    transition:.25s ease;
+  }
+
+  .ph-back:hover{
+    transform:translateY(-1px);
+    background:var(--ph-soft-green);
+  }
+
+  .ph-form-shell{
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid var(--ph-border);
+    border-radius:30px;
+    box-shadow:var(--ph-shadow);
+  }
+
+  .ph-form-shell::before{
+    content:"";
+    position:absolute;
+    top:-70px;
+    right:-70px;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(241,173,29,.12), transparent 70%);
+    pointer-events:none;
+  }
+
+  .ph-form-head{
+    position:relative;
+    z-index:2;
+    padding:26px 26px 18px;
+    border-bottom:1px solid var(--ph-border);
+    background:
+      radial-gradient(circle at top right, rgba(241,173,29,.10), transparent 26%),
+      linear-gradient(135deg, #fffdf8, #ffffff);
+  }
+
+  .ph-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 14px;
+    border-radius:999px;
+    background:rgba(241,173,29,.10);
+    border:1px solid rgba(241,173,29,.18);
+    color:var(--ph-dark);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+
+  .ph-badge i{
+    color:var(--ph-primary);
+    font-size:14px;
+  }
+
+  .ph-form-head h1{
+    margin:14px 0 8px;
+    color:var(--ph-dark);
+    font-size:clamp(28px, 3vw, 40px);
+    line-height:1.06;
+    letter-spacing:-.03em;
+    font-weight:900;
+  }
+
+  .ph-form-head p{
+    margin:0;
+    max-width:680px;
+    color:var(--ph-text);
+    font-size:15px;
+    line-height:1.8;
+  }
+
+  .ph-form-body{
+    position:relative;
+    z-index:2;
+    padding:26px;
+  }
+
+  .ph-errors{
+    margin-bottom:18px;
+    padding:14px 16px;
+    border-radius:18px;
+    background:#fff4f2;
+    border:1px solid rgba(180,35,24,.14);
+    color:var(--ph-danger);
+    font-size:14px;
+    line-height:1.7;
+  }
+
+  .ph-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:18px;
+  }
+
+  .ph-field{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .ph-field-full{
+    grid-column:1 / -1;
+  }
+
+  .ph-label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:var(--ph-dark);
+    font-size:14px;
+    font-weight:800;
+  }
+
+  .ph-required{
+    color:var(--ph-danger);
+  }
+
+  .ph-input-wrap input,
+  .ph-input-wrap textarea,
+  .ph-input-wrap select{
+    width:100%;
+    border:1px solid rgba(31,65,47,.16);
+    border-radius:16px;
+    background:#fff;
+    padding:14px 15px;
+    outline:none;
+    color:var(--ph-black);
+    font-size:14px;
+    transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    box-shadow:none;
+  }
+
+  .ph-input-wrap textarea{
+    min-height:150px;
+    resize:vertical;
+  }
+
+  .ph-input-wrap input[type="file"]{
+    padding:12px;
+    background:#fafafa;
+  }
+
+  .ph-input-wrap input:focus,
+  .ph-input-wrap textarea:focus,
+  .ph-input-wrap select:focus{
+    border-color:rgba(241,173,29,.70);
+    box-shadow:0 0 0 4px rgba(241,173,29,.12);
+    background:#fffdfa;
+  }
+
+  .ph-help{
+    color:#7a7a7a;
+    font-size:12px;
+    line-height:1.6;
+  }
+
+  .ph-field-errors{
+    margin:0;
+    padding:0;
+    list-style:none;
+    color:var(--ph-danger);
+    font-size:12px;
+    line-height:1.6;
+  }
+
+  .ph-actions{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:12px;
+    margin-top:24px;
+    flex-wrap:wrap;
+  }
+
+  .ph-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border:none;
+    border-radius:999px;
+    padding:14px 22px;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.25s ease;
+    white-space:nowrap;
+  }
+
+  .ph-btn-primary{
+    background:linear-gradient(135deg, var(--ph-primary), var(--ph-primary-dark));
+    color:#171717;
+    box-shadow:0 14px 34px rgba(241,173,29,.30);
+  }
+
+  .ph-btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 18px 42px rgba(241,173,29,.38);
+  }
+
+  .ph-btn-light{
+    background:#fff;
+    color:var(--ph-dark);
+    border:1px solid rgba(31,65,47,.14);
+    box-shadow:var(--ph-shadow-xs);
+  }
+
+  .ph-btn-light:hover{
+    transform:translateY(-1px);
+    background:var(--ph-soft-green);
+  }
+
+  @media (max-width:768px){
+    .ph-grid{
+      grid-template-columns:1fr;
+    }
+
+    .ph-form-head,
+    .ph-form-body{
+      padding:20px;
+    }
+  }
+
+  @media (max-width:520px){
+    .ph-actions{
+      flex-direction:column;
+      align-items:stretch;
+    }
+
+    .ph-actions .ph-btn{
+      width:100%;
+    }
+  }
+</style>
+
+<div class="ph-form-page">
+  <div class="ph-form-wrap">
+    <a href="{% url 'myweb:product_list' %}" class="ph-back">
+      <i class="ri-arrow-left-line"></i> Back to Products
+    </a>
+
+    <div class="ph-form-shell">
+      <div class="ph-form-head">
+        <span class="ph-badge">
+          <i class="ri-edit-2-line"></i>
+          Product Management
+        </span>
+        <h1>{{ title }}</h1>
+        <p>
+          Fill in the product details carefully to keep your Precious Honey catalog clean, attractive, and professionally presented.
+        </p>
+      </div>
+
+      <div class="ph-form-body">
+        {% if form.non_field_errors %}
+          <div class="ph-errors">
+            {{ form.non_field_errors }}
+          </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div class="ph-grid">
+            {% for field in form %}
+              <div class="ph-field {% if field.name == 'description' or field.name == 'image' %}ph-field-full{% endif %}">
+                <label class="ph-label" for="{{ field.id_for_label }}">
+                  {{ field.label }}
+                  {% if field.field.required %}
+                    <span class="ph-required">*</span>
+                  {% endif %}
+                </label>
+
+                <div class="ph-input-wrap">
+                  {{ field }}
+                </div>
+
+                {% if field.help_text %}
+                  <div class="ph-help">{{ field.help_text }}</div>
+                {% endif %}
+
+                {% if field.errors %}
+                  <ul class="ph-field-errors">
+                    {% for error in field.errors %}
+                      <li>{{ error }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="ph-actions">
+            <a href="{% url 'myweb:product_list' %}" class="ph-btn ph-btn-light">
+              <i class="ri-close-line"></i> Cancel
+            </a>
+            <button type="submit" class="ph-btn ph-btn-primary">
+              <i class="ri-save-line"></i> Save Product
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,246 @@
+{% extends 'web/base.html' %}
+{% load static %}
+{% load app_permissions %}
+
+{% block title %}Money Uses | Precious Honey{% endblock %}
+
+{% block content %}
+
+{% if request.user|has_app_perm:"money.out.create" %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+
+    {% if request.user|has_app_perm:"money.out.view" %}
+    <li class="breadcrumb-item">
+      <a href="{% url 'web:moneyoutlist' %}">Money Out</a>
+    </li>
+    {% endif %}
+
+    <li class="breadcrumb-item text-primary" aria-current="page">
+      Money Uses
+    </li>
+  </ol>
+
+  <div class="ms-auto d-lg-flex d-none flex-row">
+    <div class="d-flex flex-row gap-1 day-sorting">
+      {% if request.user|has_app_perm:"money.out.view" %}
+      <a href="{% url 'web:moneyoutlist' %}" class="btn btn-sm btn-outline-primary">
+        <i class="ri-list-check me-1"></i>
+        Money Uses List
+      </a>
+      {% endif %}
+
+      {% if request.user|has_app_perm:"money.in.view" %}
+      <a href="{% url 'web:moneyinlist' %}" class="btn btn-sm btn-outline-success">
+        <i class="ri-arrow-down-circle-line me-1"></i>
+        Money Gained
+      </a>
+      {% endif %}
+
+      <button class="btn btn-sm btn-primary">
+        <i class="ri-add-circle-line me-1"></i>
+        Add Money Uses
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<div class="app-body">
+
+  <div class="row gx-3">
+    <div class="col-xl-12">
+
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-header d-flex align-items-center justify-content-between bg-warning text-dark">
+          <div>
+            <h5 class="card-title mb-0 fw-bold">
+              <i class="ri-money-dollar-circle-line me-1"></i>
+              Add Money Uses
+            </h5>
+            <small class="text-dark">
+              Record money used or spent from the system.
+            </small>
+          </div>
+
+          {% if request.user|has_app_perm:"money.out.view" %}
+          <a href="{% url 'web:moneyoutlist' %}" class="btn btn-sm btn-dark">
+            <i class="ri-arrow-left-line me-1"></i>
+            Back
+          </a>
+          {% endif %}
+        </div>
+
+        <div class="card-body">
+
+          {% if messages %}
+            {% for k in messages %}
+              <div class="alert alert-info alert-dismissible fade show" role="alert">
+                {{ k }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <form method="POST" action="{% url 'web:moneyout' %}" novalidate>
+            {% csrf_token %}
+
+            <div class="custom-tabs-container">
+
+              <ul class="nav nav-tabs" id="customTab2" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <a class="nav-link active"
+                     id="tab-oneA"
+                     data-bs-toggle="tab"
+                     href="#oneA"
+                     role="tab"
+                     aria-controls="oneA"
+                     aria-selected="true">
+                    <i class="ri-briefcase-4-line"></i>
+                    Money Uses Information
+                  </a>
+                </li>
+              </ul>
+
+              <div class="tab-content pt-4">
+                <div class="tab-pane fade show active" id="oneA" role="tabpanel" aria-labelledby="tab-oneA">
+
+                  <div class="row gx-3">
+
+                    <div class="col-xxl-3 col-lg-4 col-sm-6">
+                      <div class="mb-3">
+                        <label class="form-label" for="money_user">
+                          Money User <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-group">
+                          <span class="input-group-text">
+                            <i class="ri-user-line"></i>
+                          </span>
+                          <input type="text"
+                                 name="money_user"
+                                 id="money_user"
+                                 class="form-control"
+                                 value="{{ request.POST.money_user }}"
+                                 placeholder="Enter Money User"
+                                 required>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-xxl-3 col-lg-4 col-sm-6">
+                      <div class="mb-3">
+                        <label class="form-label" for="purpose">
+                          Purpose / Activity <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-group">
+                          <span class="input-group-text">
+                            <i class="ri-file-list-3-line"></i>
+                          </span>
+                          <input type="text"
+                                 name="purpose"
+                                 id="purpose"
+                                 class="form-control"
+                                 value="{{ request.POST.purpose }}"
+                                 placeholder="Enter Purpose / Activity"
+                                 required>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-xxl-3 col-lg-4 col-sm-6">
+                      <div class="mb-3">
+                        <label class="form-label" for="amount">
+                          Amount <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-group">
+                          <span class="input-group-text">
+                            Tsh
+                          </span>
+                          <input type="number"
+                                 step="0.01"
+                                 min="0"
+                                 name="amount"
+                                 id="amount"
+                                 class="form-control"
+                                 value="{{ request.POST.amount }}"
+                                 placeholder="Enter Amount"
+                                 required>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+              {% if request.user|has_app_perm:"money.out.view" %}
+              <a href="{% url 'web:moneyoutlist' %}" class="btn btn-outline-secondary">
+                <i class="ri-close-line me-1"></i>
+                Cancel
+              </a>
+              {% else %}
+              <a href="{% url 'web:home' %}" class="btn btn-outline-secondary">
+                <i class="ri-close-line me-1"></i>
+                Cancel
+              </a>
+              {% endif %}
+
+              <button type="reset" class="btn btn-outline-warning">
+                <i class="ri-refresh-line me-1"></i>
+                Reset
+              </button>
+
+              <button type="submit" class="btn btn-primary">
+                <i class="ri-save-3-line me-1"></i>
+                Add Uses
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% else %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+    <li class="breadcrumb-item text-danger" aria-current="page">
+      No Access
+    </li>
+  </ol>
+</div>
+
+<div class="app-body">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+      <i class="ri-shield-cross-line display-4 text-danger"></i>
+      <h4 class="mt-3">You do not have permission to add money uses.</h4>
+      <p class="text-muted mb-0">
+        Required permission: <code>money.out.create</code>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

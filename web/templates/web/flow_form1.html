@@ -1,0 +1,259 @@
+{% extends "web/base.html" %}
+{% load app_permissions %}
+{% load humanize %}
+
+{% block title %}{{ title|default:"Loan Form" }} | Precious Honey{% endblock %}
+
+{% block content %}
+
+{% if request.user|has_app_perm:"loans.create" %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+
+    {% if request.user|has_app_perm:"loans.view" %}
+    <li class="breadcrumb-item">
+      <a href="{% url 'web:loan_list' %}">Loans</a>
+    </li>
+    {% endif %}
+
+    <li class="breadcrumb-item text-primary" aria-current="page">
+      {{ title|default:"Loan Form" }}
+    </li>
+  </ol>
+
+  <div class="ms-auto d-lg-flex d-none flex-row">
+    <div class="d-flex flex-row gap-1 day-sorting">
+
+      {% if request.user|has_app_perm:"loans.view" %}
+      <a href="{% url 'web:loan_list' %}" class="btn btn-sm btn-outline-primary">
+        <i class="ri-file-list-3-line me-1"></i>
+        Loans
+      </a>
+      {% endif %}
+
+      {% if request.user|has_app_perm:"repayments.view" %}
+      <a href="{% url 'web:repayment_list' %}" class="btn btn-sm btn-outline-success">
+        <i class="ri-refund-2-line me-1"></i>
+        Repayments
+      </a>
+      {% endif %}
+
+      {% if request.user|has_app_perm:"parties.view" %}
+      <a href="{% url 'web:party_list' %}" class="btn btn-sm btn-outline-secondary">
+        <i class="ri-group-line me-1"></i>
+        Parties
+      </a>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+
+
+<div class="app-body">
+
+  <div class="row justify-content-center">
+    <div class="col-xl-7 col-lg-8 col-md-10">
+
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="mb-0 fw-bold">
+              <i class="ri-exchange-dollar-line me-1"></i>
+              {{ title|default:"Loan Form" }}
+            </h5>
+            <small class="text-dark">
+              Record loan or borrow/lend transaction details.
+            </small>
+          </div>
+
+          <div class="btn-group">
+            {% if request.user|has_app_perm:"loans.view" %}
+            <a href="{% url 'web:loan_list' %}" class="btn btn-sm btn-dark">
+              Loans
+            </a>
+            {% endif %}
+
+            {% if request.user|has_app_perm:"repayments.view" %}
+            <a href="{% url 'web:repayment_list' %}" class="btn btn-sm btn-outline-dark">
+              Repayments
+            </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="card-body">
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+              </div>
+            {% endif %}
+
+            <div class="mb-3">
+              <label for="{{ form.party.id_for_label }}" class="form-label fw-semibold">
+                Party
+                {% if form.party.field.required %}
+                  <span class="text-danger">*</span>
+                {% endif %}
+              </label>
+
+              {{ form.party }}
+
+              {% for error in form.party.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="row g-3">
+
+              <div class="col-md-4">
+                <label for="{{ form.type.id_for_label }}" class="form-label fw-semibold">
+                  Type
+                  {% if form.type.field.required %}
+                    <span class="text-danger">*</span>
+                  {% endif %}
+                </label>
+
+                {{ form.type }}
+
+                {% for error in form.type.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.amount.id_for_label }}" class="form-label fw-semibold">
+                  Amount
+                  {% if form.amount.field.required %}
+                    <span class="text-danger">*</span>
+                  {% endif %}
+                </label>
+
+                {{ form.amount }}
+
+                {% for error in form.amount.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-md-12">
+                <label for="{{ form.note.id_for_label }}" class="form-label fw-semibold">
+                  Note
+                  {% if form.note.field.required %}
+                    <span class="text-danger">*</span>
+                  {% endif %}
+                </label>
+
+                {{ form.note }}
+
+                {% for error in form.note.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              {% if request.user|has_app_perm:"loans.view" %}
+              <a href="{% url 'web:loan_list' %}" class="btn btn-outline-secondary">
+                <i class="ri-close-line me-1"></i>
+                Cancel
+              </a>
+              {% else %}
+              <a href="{% url 'web:home' %}" class="btn btn-outline-secondary">
+                <i class="ri-close-line me-1"></i>
+                Cancel
+              </a>
+              {% endif %}
+
+              <button class="btn btn-warning text-dark fw-semibold" type="submit">
+                <i class="ri-save-3-line me-1"></i>
+                Save
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+      {% if request.user|has_app_perm:"loans.view" %}
+      <div class="mt-3 text-end">
+        <a href="{% url 'web:loan_list' %}" class="btn btn-link">
+          <i class="ri-arrow-left-line me-1"></i>
+          Loans
+        </a>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+</div>
+
+<style>
+  .app-body form input,
+  .app-body form select,
+  .app-body form textarea {
+    display: block;
+    width: 100%;
+    padding: .55rem .75rem;
+    font-size: .95rem;
+    line-height: 1.5;
+    color: #111827;
+    background-color: #fff;
+    border: 1px solid #d9dee3;
+    border-radius: .45rem;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+  }
+
+  .app-body form input:focus,
+  .app-body form select:focus,
+  .app-body form textarea:focus {
+    border-color: #f59e0b;
+    outline: 0;
+    box-shadow: 0 0 0 .2rem rgba(245, 158, 11, .18);
+  }
+</style>
+
+{% else %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+    <li class="breadcrumb-item text-danger" aria-current="page">
+      No Access
+    </li>
+  </ol>
+</div>
+
+<div class="app-body">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+      <i class="ri-shield-cross-line display-4 text-danger"></i>
+      <h4 class="mt-3">You do not have permission to create loans.</h4>
+      <p class="text-muted mb-0">
+        Required permission: <code>loans.create</code>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

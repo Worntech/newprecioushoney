@@ -1,0 +1,204 @@
+{% load static %}
+{% load humanize %}
+{% load app_permissions %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Purchase Order #{{ order.id }}</title>
+  {% include "web/_doc_style.html" %}
+  <style>
+    .invoice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #fbbf24;
+      padding-bottom: 8px;
+    }
+    .company-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .company-info img {
+      height: 60px;
+      width: auto;
+    }
+    .company-text h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+    .company-text .tagline {
+      font-size: 12px;
+      color: #666;
+    }
+    .muted { color: #666; font-size: 13px; }
+
+    /* Table styling */
+    table.invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .invoice-table thead {
+      background: #fbbf24;
+      color: #fff;
+    }
+    .invoice-table th,
+    .invoice-table td {
+      border: 1px solid #ddd;
+      padding: 8px 10px;
+    }
+    .invoice-table th {
+      text-align: left;
+      font-weight: 600;
+    }
+    .invoice-table td.right,
+    .invoice-table th.right {
+      text-align: right;
+    }
+    .invoice-table tbody tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .invoice-table tfoot th {
+      font-weight: bold;
+      background: #f1f1f1;
+    }
+    .invoice-table tfoot th.right {
+      font-size: 15px;
+    }
+
+    /* Footer & actions */
+    .center { text-align: center; }
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      padding: 6px 14px;
+      border: 1px solid #ccc;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .btn.primary {
+      background: #fbbf24;
+      color: #fff;
+      border-color: #f59e0b;
+    }
+    .btn:hover { opacity: 0.9; }
+
+    .no-access {
+      max-width: 680px;
+      margin: 80px auto;
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      color: #7f1d1d;
+    }
+  </style>
+</head>
+<body>
+
+{% if request.user|has_app_perm:"orders.documents.view" %}
+
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="invoice-header">
+    <div class="company-info">
+      <img src="{% static 'web/images/logo6.jpg' %}" alt="Precious Honey Logo">
+      <div class="company-text">
+        <h2>Precious Honey Services</h2>
+        <div class="tagline">Get the Best for Good Health</div>
+      </div>
+    </div>
+    <div class="muted">
+      PO #: {{ order.id }}<br>
+      Date: {{ today|date:"d M Y H:i" }}
+    </div>
+  </div>
+
+  <!-- Supplier / Delivery Info -->
+  <div class="row" style="margin-bottom:12px;">
+    <div class="col-6 card"><div class="body">
+      <strong>Supplier</strong><br>
+      Precious Honey Services<br>
+      P.O. Box 4125, Njombe<br>
+      Joshoni street, House No. 33<br>
+      Songea of road, Mji mwema ward<br>
+      +255 7699 400 959<br>
+      info@precioushoney.co.tz<br>
+      www.precioushoney.co.tz
+    </div></div>
+    <div class="col-6 card"><div class="body">
+      <strong>Deliver To</strong><br>
+      
+      {{ order.customer.name }}<br>
+      {% if order.customer.email %}{{ order.customer.email }}<br>{% endif %}
+    </div></div>
+  </div>
+
+  <!-- Items Table -->
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th class="right">Qty</th>
+        <th class="right">Unit Cost</th>
+        <th class="right">Line Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in order.items.all %}
+      <tr>
+        <td>{{ i.product.name }}</td>
+        <td class="right">{{ i.quantity }}</td>
+        <td class="right">{{ i.unit_price|floatformat:0|intcomma }}</td>
+        <td class="right">{{ i.subtotal|floatformat:0|intcomma }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th colspan="3" class="right">Total</th>
+        <th class="right">{{ order.total_amount|floatformat:0|intcomma }}</th>
+      </tr>
+    </tfoot>
+  </table>
+
+  <!-- Footer -->
+  <div class="center muted" style="margin-top:10px;">
+    Terms: Delivery within 7 days. Payment on invoice.
+  </div>
+
+  <div class="actions">
+    <button class="btn" onclick="history.back()">← Back</button>
+    <button class="btn primary" onclick="window.print()">Print</button>
+  </div>
+
+</div>
+
+{% else %}
+
+<div class="no-access">
+  <h2>No Access</h2>
+  <p>You do not have permission to view purchase order documents.</p>
+  <p>Required permission: <code>orders.documents.view</code></p>
+  <div class="actions">
+    <button class="btn" onclick="history.back()">← Back</button>
+  </div>
+</div>
+
+{% endif %}
+
+</body>
+</html>

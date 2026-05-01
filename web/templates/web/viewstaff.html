@@ -1,0 +1,281 @@
+{% extends 'web/base.html' %}
+{% load static %}
+{% load app_permissions %}
+{% block content %}
+
+{% if request.user|has_app_perm:"users.view" %}
+
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Precious Honey View staff</title>
+
+    <!-- Meta -->
+    {% comment %} <meta name="description" content="Marketplace for Bootstrap Admin Dashboards">
+    <meta property="og:title" content="Admin Templates - Dashboard Templates">
+    <meta property="og:description" content="Marketplace for Bootstrap Admin Dashboards">
+    <meta property="og:type" content="Website">
+    <link rel="shortcut icon" href="images/favicon.svg"> {% endcomment %}
+
+    <!-- *************
+		************ CSS Files *************
+	************* -->
+    <link rel="stylesheet" href="{% static 'web/css/remixicon.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/main.min.css' %}">
+
+    <!-- *************
+		************ Vendor Css Files *************
+	************ -->
+
+    <!-- Scrollbar CSS -->
+    <link rel="stylesheet" href="{% static 'web/css/OverlayScrollbars.min.css' %}">
+
+    <!-- Data Tables -->
+    <link rel="stylesheet" href="{% static 'web/css/dataTables.bs5.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/dataTables.bs5-custom.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/dataTables.bs5-custom_1.css' %}">
+  </head>
+
+  <body>
+
+    <!-- Loading starts -->
+  <div id="loading-wrapper">
+    <div class="spin-wrapper">
+      <div class="spin">
+        <div class="inner"></div>
+      </div>
+      <div class="spin">
+        <div class="inner"></div>
+      </div>
+      <div class="spin">
+        <div class="inner"></div>
+      </div>
+      <div class="spin">
+        <div class="inner"></div>
+      </div>
+      <div class="spin">
+        <div class="inner"></div>
+      </div>
+      <div class="spin">
+        <div class="inner"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Loading ends -->
+
+          <!-- App hero header starts -->
+          <div class="app-hero-header d-flex align-items-center">
+
+            <!-- Breadcrumb starts -->
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+                <a href="{% url 'web:home' %}">Home</a>
+              </li>
+              <li class="breadcrumb-item text-primary" aria-current="page">
+                View staff
+              </li>
+            </ol>
+            <!-- Breadcrumb ends -->
+
+            <!-- Sales stats starts -->
+            <div class="ms-auto d-lg-flex d-none flex-row">
+              <div class="d-flex flex-row gap-1 day-sorting">
+                <button class="btn btn-sm btn-primary">View staff</button>
+              </div>
+            </div>
+            <!-- Sales stats ends -->
+
+          </div>
+          <!-- App Hero header ends -->
+
+          <!-- App body starts -->
+          <div class="app-body">
+
+            <!-- Row starts -->
+            <div class="row gx-3">
+              <div class="col-sm-12">
+                <div class="card">
+                  <div class="card-header d-flex align-items-center justify-content-between">
+                    <h5 class="card-title">View staff</h5>
+                    <a href="" class="btn btn-primary ms-auto">View staff</a>
+                  </div>
+                  <div class="card-body">
+
+                    <!-- Table starts -->
+                    <div class="table-responsive">
+                      <table id="basicExample" class="table truncate m-0 align-middle">
+                        <thead>
+                          <tr>
+                            <th>staff Name</th>
+                            <th>{{staffview.first_name}} {{staffview.middle_name}} {{staffview.last_name}}</th>
+                          </tr>
+                          <tr>
+                            <th>Gender</th>
+                            <th>{{staffview.gender}}</th>
+                          </tr>
+                          <tr>
+                            <th>Village</th>
+                            <th>{{staffview.village}}</th>
+                          </tr>
+                          <tr>
+                            <th>Ward</th>
+                            <th>{{staffview.ward}}</th>
+                          </tr>
+                          <tr>
+                            <th>District</th>
+                            <th>{{staffview.district}}</th>
+                          </tr>
+                          <tr>
+                            <th>Region</th>
+                            <th>{{staffview.region}}</th>
+                          </tr>
+                          <tr>
+                            <th>Designation</th>
+                            <th>{{staffview.designation}}</th>
+                          </tr>
+                          <tr>
+                            <th>Mobile Number</th>
+                            <th>{{staffview.mobile_number}}</th>
+                          </tr>
+                          <tr>
+                            <th>NIN Number</th>
+                            <th>{{staffview.nin_number}}</th>
+                          </tr>
+                          <tr>
+                            <th>Postal Code</th>
+                            <th>{{staffview.postal_code}}</th>
+                          </tr>
+                          <tr>
+                            <th>Email</th>
+                            <th>{{staffview.email}}</th>
+                          </tr>
+                          <tr>
+                            <th>User Name</th>
+                            <th>{{staffview.username}}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+
+                            {% for i in allstaffs %}
+                          <tr>
+                            <td>
+                              {{i.first_name}} {{i.middle_name}} {{i.last_name}}
+                            </td>
+                            {% if i.gender == "male" %}
+                            <td><span class="badge bg-info-subtle text-info">{{ i.gender }}</span></td>
+                            {% elif i.gender == "female" %}
+                                <td><span class="badge bg-warning-subtle text-warning">{{ i.gender }}</span></td>
+                            {% else %}
+                                <td><span class="badge bg-secondary-subtle text-secondary">Other</span></td>
+                            {% endif %}
+                            <td>{{i.mobile_number}}</td>
+                            <td>{{i.district}}, {{i.region}}</td>
+                            <td>
+                              <div class="d-inline-flex gap-1">
+
+                                {% if request.user|has_app_perm:"users.delete" %}
+                                <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#delRow">
+                                  <i class="ri-delete-bin-line"></i>
+                                </button>
+                                {% endif %}
+
+                                {% if request.user|has_app_perm:"users.update" %}
+                                <a href="edit-patient.html" class="btn btn-outline-success btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Edit staff Details">
+                                  <i class="ri-edit-box-line"></i>
+                                </a>
+                                {% endif %}
+
+                                {% if request.user|has_app_perm:"users.view" %}
+                                <a href="patient-dashboard.html" class="btn btn-outline-info btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="View staff">
+                                  <i class="ri-eye-line"></i>
+                                </a>
+                                {% endif %}
+
+                              </div>
+                            </td>
+                          </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                    <!-- Table ends -->
+
+                    {% if request.user|has_app_perm:"users.delete" %}
+                    <!-- Modal Delete Row -->
+                    <div class="modal fade" id="delRow" tabindex="-1" aria-labelledby="delRowLabel" aria-hidden="true">
+                      <div class="modal-dialog modal-sm">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="delRowLabel">
+                              Confirm
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                          </div>
+                          <div class="modal-body">
+                            Are you sure you want to delete the staff?
+                          </div>
+                          <div class="modal-footer">
+                            <div class="d-flex justify-content-end gap-2">
+                              <button class="btn btn-outline-secondary" data-bs-dismiss="modal" aria-label="Close">No</button>
+                              <button class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close">Yes</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    {% endif %}
+
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Row ends -->
+
+          </div>
+          <!-- App body ends -->
+
+    <!-- *************
+			************ JavaScript Files *************
+		************* -->
+    <!-- Required jQuery first, then Bootstrap Bundle JS -->
+    {% comment %} <script src="{% static 'web/js/jquery.min.js' %}"></script> {% endcomment %}
+    {% comment %} <script src="{% static 'web/js/bootstrap.bundle.min.js' %}"></script> {% endcomment %}
+    {% comment %} <script src="{% static 'web/js/moment.min.js' %}"></script> {% endcomment %}
+
+    <!-- *************
+			************ Vendor Js Files *************
+		************* -->
+
+    <!-- Overlay Scroll JS -->
+    {% comment %} <script src="{% static 'web/js/jquery.overlayScrollbars.min.js' %}"></script> {% endcomment %}
+    {% comment %} <script src="{% static 'web/js/custom-scrollbar.js' %}"></script>  {% endcomment %}
+
+    <!-- Data Tables -->
+    <script src="{% static 'web/js/dataTables.min.js' %}"></script>
+    <script src="{% static 'web/js/dataTables.bootstrap.min.js' %}"></script>
+    <script src="{% static 'web/js/custom-datatables.js' %}"></script>
+
+    <!-- Custom JS files -->
+    {% comment %} <script src="{% static 'web/js/custom.js' %}"></script> {% endcomment %}
+  
+
+</body></html>
+
+{% else %}
+
+<div class="app-body">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body text-center py-5">
+            <i class="ri-shield-cross-line display-4 text-danger"></i>
+            <h4 class="mt-3">You do not have permission to view staff.</h4>
+            <p class="text-muted mb-0">
+                Required permission: <code>users.view</code>
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,262 @@
+{% extends "web/base.html" %}
+{% load app_permissions %}
+
+{% block title %}{{ title|default:"Material Form" }} | Precious Honey{% endblock %}
+
+{% block content %}
+
+{% if object.pk and request.user|has_app_perm:"materials.update" or not object.pk and request.user|has_app_perm:"materials.create" %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+
+    {% if request.user|has_app_perm:"materials.view" %}
+    <li class="breadcrumb-item">
+      <a href="{% url 'web:material_list' %}">Materials</a>
+    </li>
+    {% endif %}
+
+    <li class="breadcrumb-item text-primary" aria-current="page">
+      {{ title|default:"Material Form" }}
+    </li>
+  </ol>
+
+  <div class="ms-auto d-lg-flex d-none flex-row">
+    {% if request.user|has_app_perm:"materials.view" %}
+    <a href="{% url 'web:material_list' %}" class="btn btn-sm btn-outline-secondary">
+      <i class="ri-arrow-left-line me-1"></i>
+      Back to Materials
+    </a>
+    {% endif %}
+  </div>
+</div>
+
+
+<div class="app-body">
+
+  <div class="row justify-content-center">
+    <div class="col-xl-7 col-lg-8 col-md-10">
+
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="mb-0 fw-bold">
+              {% if object.pk %}
+                <i class="ri-edit-box-line me-1"></i>
+                {{ title|default:"Edit Material" }}
+              {% else %}
+                <i class="ri-add-circle-line me-1"></i>
+                {{ title|default:"New Material" }}
+              {% endif %}
+            </h5>
+            <small class="text-dark">
+              {% if object.pk %}
+                Update material details, unit, stock and active status.
+              {% else %}
+                Add a new material with unit, opening stock and active status.
+              {% endif %}
+            </small>
+          </div>
+
+          {% if request.user|has_app_perm:"materials.view" %}
+          <a href="{% url 'web:material_list' %}" class="btn btn-sm btn-dark">
+            Back
+          </a>
+          {% endif %}
+        </div>
+
+        <div class="card-body">
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+              </div>
+            {% endif %}
+
+            <div class="mb-3">
+              <label for="{{ form.name.id_for_label }}" class="form-label fw-semibold">
+                Name
+                {% if form.name.field.required %}
+                  <span class="text-danger">*</span>
+                {% endif %}
+              </label>
+
+              {{ form.name }}
+
+              {% if form.name.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.name.errors.0 }}
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="row g-3">
+
+              <div class="col-md-4">
+                <label for="{{ form.unit.id_for_label }}" class="form-label fw-semibold">
+                  Unit
+                  {% if form.unit.field.required %}
+                    <span class="text-danger">*</span>
+                  {% endif %}
+                </label>
+
+                {{ form.unit }}
+
+                {% if form.unit.errors %}
+                  <div class="text-danger small mt-1">
+                    {{ form.unit.errors.0 }}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.stock.id_for_label }}" class="form-label fw-semibold">
+                  Opening Stock
+                  {% if form.stock.field.required %}
+                    <span class="text-danger">*</span>
+                  {% endif %}
+                </label>
+
+                {{ form.stock }}
+
+                {% if form.stock.errors %}
+                  <div class="text-danger small mt-1">
+                    {{ form.stock.errors.0 }}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="col-md-4 d-flex align-items-center">
+                <div class="form-check mt-4">
+                  {{ form.is_active }}
+                  <label for="{{ form.is_active.id_for_label }}" class="form-check-label fw-semibold">
+                    Active
+                  </label>
+
+                  {% if form.is_active.errors %}
+                    <div class="text-danger small mt-1">
+                      {{ form.is_active.errors.0 }}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              {% if request.user|has_app_perm:"materials.view" %}
+              <a href="{% url 'web:material_list' %}" class="btn btn-outline-secondary">
+                <i class="ri-close-line me-1"></i>
+                Cancel
+              </a>
+              {% else %}
+              <a href="{% url 'web:home' %}" class="btn btn-outline-secondary">
+                <i class="ri-close-line me-1"></i>
+                Cancel
+              </a>
+              {% endif %}
+
+              <button class="btn btn-warning text-dark fw-semibold" type="submit">
+                <i class="ri-save-3-line me-1"></i>
+                {% if object.pk %}Update Material{% else %}Save Material{% endif %}
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+      {% if request.user|has_app_perm:"materials.view" %}
+      <div class="mt-3 text-end">
+        <a href="{% url 'web:material_list' %}" class="btn btn-link">
+          <i class="ri-arrow-left-line me-1"></i>
+          Back to list
+        </a>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+</div>
+
+
+<style>
+  .app-body form input,
+  .app-body form select,
+  .app-body form textarea {
+    display: block;
+    width: 100%;
+    padding: .55rem .75rem;
+    font-size: .95rem;
+    line-height: 1.5;
+    color: #111827;
+    background-color: #fff;
+    border: 1px solid #d9dee3;
+    border-radius: .45rem;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+  }
+
+  .app-body form input:focus,
+  .app-body form select:focus,
+  .app-body form textarea:focus {
+    border-color: #f59e0b;
+    outline: 0;
+    box-shadow: 0 0 0 .2rem rgba(245, 158, 11, .18);
+  }
+
+  .app-body form input[type="checkbox"] {
+    width: auto;
+    display: inline-block;
+    margin-right: .4rem;
+  }
+</style>
+
+{% else %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+    <li class="breadcrumb-item text-danger" aria-current="page">
+      No Access
+    </li>
+  </ol>
+</div>
+
+<div class="app-body">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+      <i class="ri-shield-cross-line display-4 text-danger"></i>
+
+      {% if object.pk %}
+        <h4 class="mt-3">You do not have permission to update materials.</h4>
+        <p class="text-muted mb-0">
+          Required permission: <code>materials.update</code>
+        </p>
+      {% else %}
+        <h4 class="mt-3">You do not have permission to create materials.</h4>
+        <p class="text-muted mb-0">
+          Required permission: <code>materials.create</code>
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

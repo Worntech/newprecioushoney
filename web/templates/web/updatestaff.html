@@ -1,0 +1,495 @@
+{% extends 'web/base.html' %}
+{% load static %}
+{% load app_permissions %}
+
+{% block title %}Update Staff | Precious Honey{% endblock %}
+
+{% block content %}
+
+{% if request.user|has_app_perm:"users.update" %}
+
+<div class="app-hero-header d-flex align-items-center">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+            <a href="{% url 'web:home' %}">Home</a>
+        </li>
+
+        {% if request.user|has_app_perm:"users.view" %}
+        <li class="breadcrumb-item">
+            <a href="{% url 'web:allstaff' %}">Staff</a>
+        </li>
+        {% endif %}
+
+        <li class="breadcrumb-item text-primary" aria-current="page">
+            Update Staff
+        </li>
+    </ol>
+
+    <div class="ms-auto d-lg-flex d-none flex-row">
+        <div class="d-flex flex-row gap-1 day-sorting">
+            {% if request.user|has_app_perm:"users.view" %}
+            <a href="{% url 'web:allstaff' %}" class="btn btn-sm btn-outline-secondary">
+                <i class="ri-arrow-left-line me-1"></i>
+                Back to Staff
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<div class="app-body">
+
+    {% if messages %}
+    <div class="mb-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" action="{% url 'web:updatestaff' staff_instance.pk %}">
+        {% csrf_token %}
+
+        <div class="row gx-3">
+            <div class="col-xl-12">
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div>
+                            <h5 class="card-title mb-0">
+                                <i class="ri-user-settings-line me-1 text-warning"></i>
+                                Update Staff
+                            </h5>
+                            <small class="text-muted">
+                                Update staff personal information, account details and profile picture.
+                            </small>
+                        </div>
+
+                        <div>
+                            <span class="badge bg-primary-subtle text-primary">
+                                {{ staff_instance.designation|default:"Staff" }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="custom-tabs-container">
+
+                            <ul class="nav nav-tabs" id="customTab2" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active"
+                                       id="tab-oneA"
+                                       data-bs-toggle="tab"
+                                       href="#oneA"
+                                       role="tab"
+                                       aria-controls="oneA"
+                                       aria-selected="true">
+                                        <i class="ri-briefcase-4-line me-1"></i>
+                                        Staff Information
+                                    </a>
+                                </li>
+
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link"
+                                       id="tab-twoA"
+                                       data-bs-toggle="tab"
+                                       href="#twoA"
+                                       role="tab"
+                                       aria-controls="twoA"
+                                       aria-selected="false">
+                                        <i class="ri-account-pin-circle-line me-1"></i>
+                                        Account Details
+                                    </a>
+                                </li>
+                            </ul>
+
+
+                            <div class="tab-content pt-4">
+
+                                <div class="tab-pane fade show active" id="oneA" role="tabpanel" aria-labelledby="tab-oneA">
+
+                                    <div class="row gx-3">
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="first_name">
+                                                    First Name <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-account-circle-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="first_name"
+                                                           id="first_name"
+                                                           placeholder="Enter First Name"
+                                                           value="{{ staff_instance.first_name|default:'' }}"
+                                                           required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="middle_name">
+                                                    Middle Name
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-account-circle-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="middle_name"
+                                                           id="middle_name"
+                                                           placeholder="Enter Middle Name"
+                                                           value="{{ staff_instance.middle_name|default:'' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="last_name">
+                                                    Last Name <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-account-circle-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="last_name"
+                                                           id="last_name"
+                                                           placeholder="Enter Last Name"
+                                                           value="{{ staff_instance.last_name|default:'' }}"
+                                                           required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="gender">
+                                                    Gender <span class="text-danger">*</span>
+                                                </label>
+                                                <select name="gender" id="gender" class="form-select" required>
+                                                    <option value="">Select Gender</option>
+                                                    <option value="male" {% if staff_instance.gender == 'male' %}selected{% endif %}>Male</option>
+                                                    <option value="female" {% if staff_instance.gender == 'female' %}selected{% endif %}>Female</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="village">
+                                                    Village / Street
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-map-pin-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="village"
+                                                           id="village"
+                                                           placeholder="Enter Village / Street"
+                                                           value="{{ staff_instance.village|default:'' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="ward">
+                                                    Ward
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-map-pin-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="ward"
+                                                           id="ward"
+                                                           placeholder="Enter Ward"
+                                                           value="{{ staff_instance.ward|default:'' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="district">
+                                                    District
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-map-pin-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="district"
+                                                           id="district"
+                                                           placeholder="Enter District"
+                                                           value="{{ staff_instance.district|default:'' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="region">
+                                                    Region
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-map-pin-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="region"
+                                                           id="region"
+                                                           placeholder="Enter Region"
+                                                           value="{{ staff_instance.region|default:'' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="designation">
+                                                    Designation <span class="text-danger">*</span>
+                                                </label>
+                                                <select name="designation" id="designation" class="form-select" required>
+                                                    <option value="">Select Designation</option>
+                                                    <option value="CEO" {% if staff_instance.designation == 'CEO' %}selected{% endif %}>CEO</option>
+                                                    <option value="Manager" {% if staff_instance.designation == 'Manager' %}selected{% endif %}>Manager</option>
+                                                    <option value="Collection Officer" {% if staff_instance.designation == 'Collection Officer' %}selected{% endif %}>Collection Officer</option>
+                                                    <option value="Store Keeper" {% if staff_instance.designation == 'Store Keeper' %}selected{% endif %}>Store Keeper</option>
+                                                    <option value="Finance Officer" {% if staff_instance.designation == 'Finance Officer' %}selected{% endif %}>Finance Officer</option>
+                                                    <option value="Marketing Officer" {% if staff_instance.designation == 'Marketing Officer' %}selected{% endif %}>Marketing Officer</option>
+                                                    <option value="Factory Manager" {% if staff_instance.designation == 'Factory Manager' %}selected{% endif %}>Factory Manager</option>
+                                                    <option value="Bee Keeper" {% if staff_instance.designation == 'Bee Keeper' %}selected{% endif %}>Bee Keeper</option>
+                                                    <option value="Vendors" {% if staff_instance.designation == 'Vendors' %}selected{% endif %}>Vendors</option>
+                                                    <option value="Customer" {% if staff_instance.designation == 'Customer' %}selected{% endif %}>Customer</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="mobile">
+                                                    Mobile Number
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-phone-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="mobile"
+                                                           id="mobile"
+                                                           placeholder="Enter Mobile Number"
+                                                           value="{{ staff_instance.mobile_number|default:'' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="nin_number">
+                                                    NIN Number
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-id-card-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="nin_number"
+                                                           id="nin_number"
+                                                           placeholder="Enter NIN Number"
+                                                           value="{{ staff_instance.nin_number|default:'' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="postal_code">
+                                                    Postal Code
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-mail-send-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="postal_code"
+                                                           id="postal_code"
+                                                           placeholder="Enter Postal Code"
+                                                           value="{{ staff_instance.postal_code|default:'' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="tab-pane fade" id="twoA" role="tabpanel" aria-labelledby="tab-twoA">
+
+                                    <div class="row gx-3">
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="email">
+                                                    Email <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-mail-line"></i>
+                                                    </span>
+                                                    <input type="email"
+                                                           class="form-control"
+                                                           name="email"
+                                                           id="email"
+                                                           placeholder="Enter Email"
+                                                           value="{{ staff_instance.email|default:'' }}"
+                                                           required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="username">
+                                                    Username <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-user-line"></i>
+                                                    </span>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           name="username"
+                                                           id="username"
+                                                           placeholder="Enter Username"
+                                                           value="{{ staff_instance.username|default:'' }}"
+                                                           required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="profile_picture">
+                                                    Profile Picture
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="ri-image-line"></i>
+                                                    </span>
+                                                    <input type="file"
+                                                           class="form-control"
+                                                           name="profile_picture"
+                                                           id="profile_picture"
+                                                           accept="image/*">
+                                                </div>
+
+                                                {% if staff_instance.profile_picture %}
+                                                <div class="mt-2">
+                                                    <img src="{{ staff_instance.profile_picture.url }}"
+                                                         alt="{{ staff_instance.first_name }}"
+                                                         class="rounded border"
+                                                         style="width:70px;height:70px;object-fit:cover;">
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+                            {% if request.user|has_app_perm:"users.view" %}
+                            <a href="{% url 'web:allstaff' %}" class="btn btn-outline-secondary">
+                                <i class="ri-arrow-left-line me-1"></i>
+                                Cancel
+                            </a>
+                            {% else %}
+                            <a href="{% url 'web:home' %}" class="btn btn-outline-secondary">
+                                <i class="ri-arrow-left-line me-1"></i>
+                                Cancel
+                            </a>
+                            {% endif %}
+
+                            <button type="submit" class="btn btn-warning text-dark fw-semibold">
+                                <i class="ri-save-3-line me-1"></i>
+                                Update Staff
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+</div>
+
+{% else %}
+
+<div class="app-hero-header d-flex align-items-center">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+            <a href="{% url 'web:home' %}">Home</a>
+        </li>
+        <li class="breadcrumb-item text-danger" aria-current="page">
+            No Access
+        </li>
+    </ol>
+</div>
+
+<div class="app-body">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body text-center py-5">
+            <i class="ri-shield-cross-line display-4 text-danger"></i>
+            <h4 class="mt-3">You do not have permission to update staff.</h4>
+            <p class="text-muted mb-0">
+                Required permission: <code>users.update</code>
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,199 @@
+{% extends "web/base.html" %}
+{% load humanize %}
+{% load app_permissions %}
+
+{% block title %}Products | Precious Honey{% endblock %}
+
+{% block content %}
+
+{% if request.user|has_app_perm:"products.view" %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+    <li class="breadcrumb-item text-primary" aria-current="page">
+      Products
+    </li>
+  </ol>
+
+  <div class="ms-auto d-lg-flex d-none flex-row">
+    <div class="d-flex flex-row gap-1 day-sorting">
+
+      {% if request.user|has_app_perm:"products.create" %}
+      <a href="{% url 'web:product_create' %}" class="btn btn-sm btn-primary">
+        <i class="ri-add-circle-line me-1"></i>
+        New Product
+      </a>
+      {% endif %}
+
+      <button class="btn btn-sm btn-outline-primary">
+        <i class="ri-shopping-bag-3-line me-1"></i>
+        Products
+      </button>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="app-body">
+
+  <div class="card border-0 shadow-sm">
+
+    <div class="card-header d-flex align-items-center justify-content-between">
+      <div>
+        <h5 class="card-title mb-0">
+          <i class="ri-shopping-bag-3-line me-1 text-warning"></i>
+          Products
+        </h5>
+        <small class="text-muted">
+          View and manage product catalog, units, stock and active status.
+        </small>
+      </div>
+
+      {% if request.user|has_app_perm:"products.create" %}
+      <a href="{% url 'web:product_create' %}" class="btn btn-warning text-dark fw-semibold">
+        <i class="ri-add-circle-line me-1"></i>
+        New Product
+      </a>
+      {% endif %}
+    </div>
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Name</th>
+              <th>Unit</th>
+              <th class="text-end">Stock</th>
+              <th class="text-center">Active</th>
+              <th class="text-end" style="width:180px;">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for p in products %}
+            <tr>
+              <td>
+                <strong>{{ p.name }}</strong>
+              </td>
+
+              <td>
+                <span class="badge bg-primary-subtle text-primary">
+                  {{ p.get_unit_display }}
+                </span>
+              </td>
+
+              <td class="text-end">
+                <strong>
+                  {{ p.stock|default:0|floatformat:2|intcomma }}
+                </strong>
+              </td>
+
+              <td class="text-center">
+                {% if p.is_active %}
+                  <span class="badge bg-success">
+                    <i class="ri-checkbox-circle-line me-1"></i>
+                    Active
+                  </span>
+                {% else %}
+                  <span class="badge bg-secondary">
+                    <i class="ri-close-circle-line me-1"></i>
+                    Inactive
+                  </span>
+                {% endif %}
+              </td>
+
+              <td>
+                <div class="d-flex justify-content-end gap-1">
+
+                  {% if request.user|has_app_perm:"products.update" %}
+                  <a href="{% url 'web:product_update' p.pk %}"
+                     class="btn btn-sm btn-outline-warning"
+                     data-bs-toggle="tooltip"
+                     data-bs-placement="top"
+                     data-bs-title="Edit Product">
+                    <i class="ri-edit-box-line me-1"></i>
+                    Edit
+                  </a>
+                  {% endif %}
+
+                  {% if request.user|has_app_perm:"products.delete" %}
+                  <a href="{% url 'web:product_delete' p.pk %}"
+                     class="btn btn-sm btn-outline-danger"
+                     data-bs-toggle="tooltip"
+                     data-bs-placement="top"
+                     data-bs-title="Delete Product">
+                    <i class="ri-delete-bin-line me-1"></i>
+                    Delete
+                  </a>
+                  {% endif %}
+
+                  {% if not request.user|has_app_perm:"products.update" and not request.user|has_app_perm:"products.delete" %}
+                  <span class="text-muted small">No action</span>
+                  {% endif %}
+
+                </div>
+              </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center py-5">
+                <div class="text-muted">
+                  <i class="ri-inbox-line fs-1 d-block mb-2"></i>
+                  No products yet.
+                </div>
+
+                {% if request.user|has_app_perm:"products.create" %}
+                <a href="{% url 'web:product_create' %}" class="btn btn-warning text-dark fw-semibold mt-3">
+                  <i class="ri-add-circle-line me-1"></i>
+                  Add First Product
+                </a>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% else %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+    <li class="breadcrumb-item text-danger" aria-current="page">
+      No Access
+    </li>
+  </ol>
+</div>
+
+<div class="app-body">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+      <i class="ri-shield-cross-line display-4 text-danger"></i>
+      <h4 class="mt-3">You do not have permission to view products.</h4>
+      <p class="text-muted mb-0">
+        Required permission: <code>products.view</code>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

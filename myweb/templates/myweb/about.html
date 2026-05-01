@@ -1,0 +1,1342 @@
+{% extends "myweb/base1.html" %}
+{% load static %}
+
+{% block title %}About Precious Honey | Pure, Traceable Honey from Tanzania{% endblock %}
+{% block meta_description %}
+Learn how Precious Honey sources, tests, and delivers authentic Tanzanian honey while empowering beekeepers and protecting ecosystems.
+{% endblock %}
+
+{% block content %}
+<style>
+  .ph-about-page{
+    --ph-primary:#F1AD1D;
+    --ph-primary-dark:#d69412;
+    --ph-dark:#1F412F;
+    --ph-cream:#FEF0D3;
+    --ph-muted:#E5E4E3;
+    --ph-black:#000000;
+    --ph-white:#ffffff;
+    --ph-text:#565656;
+    --ph-border:#ececec;
+    --ph-soft:#fff9ef;
+    --ph-soft-green:#f5faf7;
+    --ph-radius-sm:16px;
+    --ph-radius:24px;
+    --ph-radius-lg:32px;
+    --ph-shadow-xs:0 6px 18px rgba(0,0,0,.04);
+    --ph-shadow-sm:0 10px 28px rgba(0,0,0,.06);
+    --ph-shadow:0 18px 50px rgba(0,0,0,.08);
+    --ph-shadow-lg:0 28px 80px rgba(0,0,0,.14);
+    --ph-container:1160px;
+    color:var(--ph-black);
+  }
+
+  .ph-about-page *{box-sizing:border-box}
+  .ph-about-page a{text-decoration:none;color:inherit}
+  .ph-about-page img{max-width:100%;display:block}
+
+  .ph-wrap{
+    width:min(var(--ph-container), 100%);
+    margin-inline:auto;
+  }
+
+  .ph-section{
+    padding:34px 0;
+  }
+
+  .ph-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 14px;
+    border-radius:999px;
+    background:rgba(241,173,29,.10);
+    border:1px solid rgba(241,173,29,.18);
+    color:var(--ph-dark);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+
+  .ph-badge i{
+    color:var(--ph-primary);
+    font-size:14px;
+  }
+
+  /* BUTTONS FIXED */
+  .ph-btn,
+  a.ph-btn,
+  button.ph-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border:none;
+    border-radius:999px;
+    padding:14px 22px;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.25s ease;
+    white-space:nowrap;
+    text-decoration:none !important;
+  }
+
+  .ph-btn i,
+  a.ph-btn i,
+  button.ph-btn i{
+    color:inherit !important;
+  }
+
+  .ph-btn-primary,
+  a.ph-btn-primary,
+  button.ph-btn-primary{
+    background:linear-gradient(135deg, var(--ph-primary), var(--ph-primary-dark)) !important;
+    color:#171717 !important;
+    box-shadow:0 14px 34px rgba(241,173,29,.30);
+  }
+
+  .ph-btn-primary:hover,
+  a.ph-btn-primary:hover,
+  button.ph-btn-primary:hover{
+    color:#171717 !important;
+    transform:translateY(-2px);
+    box-shadow:0 18px 42px rgba(241,173,29,.38);
+  }
+
+  .ph-btn-dark,
+  a.ph-btn-dark,
+  button.ph-btn-dark{
+    background:var(--ph-dark) !important;
+    color:#ffffff !important;
+    box-shadow:0 14px 34px rgba(31,65,47,.22);
+  }
+
+  .ph-btn-dark:hover,
+  a.ph-btn-dark:hover,
+  button.ph-btn-dark:hover{
+    transform:translateY(-2px);
+    background:#173225 !important;
+    color:#ffffff !important;
+  }
+
+  .ph-btn-light,
+  a.ph-btn-light,
+  button.ph-btn-light{
+    background:#ffffff !important;
+    color:var(--ph-dark) !important;
+    border:1px solid rgba(31,65,47,.14) !important;
+    box-shadow:var(--ph-shadow-xs);
+  }
+
+  .ph-btn-light:hover,
+  a.ph-btn-light:hover,
+  button.ph-btn-light:hover{
+    transform:translateY(-1px);
+    background:var(--ph-soft-green) !important;
+    color:var(--ph-dark) !important;
+  }
+
+  .ph-hero-actions a,
+  .ph-cta-actions a{
+    text-decoration:none !important;
+  }
+
+  .ph-hero-actions a.ph-btn-light,
+  .ph-cta-actions a.ph-btn-light{
+    color:var(--ph-dark) !important;
+  }
+
+  .ph-hero-actions a.ph-btn-primary,
+  .ph-cta-actions a.ph-btn-primary{
+    color:#171717 !important;
+  }
+
+  .ph-section-head{
+    text-align:center;
+    margin-bottom:24px;
+  }
+
+  .ph-section-head h2{
+    margin:10px 0 8px;
+    color:var(--ph-dark);
+    font-size:clamp(26px, 3vw, 42px);
+    line-height:1.08;
+    letter-spacing:-.03em;
+  }
+
+  .ph-section-head p{
+    margin:0 auto;
+    max-width:760px;
+    color:var(--ph-text);
+    font-size:15px;
+    line-height:1.85;
+  }
+
+  .ph-grid{
+    display:grid;
+    gap:18px;
+  }
+
+  .ph-grid-4{grid-template-columns:repeat(4, minmax(0, 1fr))}
+  .ph-grid-3{grid-template-columns:repeat(3, minmax(0, 1fr))}
+  .ph-grid-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
+
+  .ph-card{
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid var(--ph-border);
+    border-radius:28px;
+    box-shadow:var(--ph-shadow-xs);
+    transition:.3s ease;
+  }
+
+  .ph-card:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--ph-shadow);
+    border-color:rgba(241,173,29,.24);
+  }
+
+  .ph-card::before{
+    content:"";
+    position:absolute;
+    width:160px;
+    height:160px;
+    top:-70px;
+    right:-60px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(241,173,29,.12), transparent 70%);
+    pointer-events:none;
+  }
+
+  .ph-card-body{
+    position:relative;
+    z-index:2;
+    padding:24px;
+  }
+
+  .ph-card-icon{
+    width:52px;
+    height:52px;
+    border-radius:18px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(241,173,29,.12);
+    color:var(--ph-dark);
+    margin-bottom:14px;
+  }
+
+  .ph-card-icon i{font-size:22px}
+
+  .ph-card h3{
+    margin:0 0 8px;
+    color:var(--ph-dark);
+    font-size:21px;
+    line-height:1.15;
+  }
+
+  .ph-card p{
+    margin:0;
+    color:var(--ph-text);
+    font-size:14px;
+    line-height:1.85;
+  }
+
+  .ph-list{
+    margin:16px 0 0;
+    padding-left:18px;
+    color:var(--ph-text);
+    font-size:14px;
+    line-height:1.85;
+  }
+
+  .ph-list li + li{margin-top:4px}
+
+  .ph-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:16px;
+  }
+
+  .ph-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 11px;
+    border-radius:999px;
+    background:var(--ph-soft);
+    border:1px solid rgba(241,173,29,.16);
+    font-size:12px;
+    font-weight:700;
+    color:#3c3c3c;
+  }
+
+  /* HERO */
+  .ph-hero{
+    position:relative;
+    overflow:hidden;
+    border-radius:32px;
+    min-height:420px;
+    background:#102419;
+    box-shadow:var(--ph-shadow-lg);
+  }
+
+  .ph-hero-media{
+    position:absolute;
+    inset:0;
+  }
+
+  .ph-hero-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:saturate(1.03) contrast(1.02);
+  }
+
+  .ph-hero-overlay{
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(90deg, rgba(7,16,12,.82) 0%, rgba(7,16,12,.66) 40%, rgba(7,16,12,.36) 70%, rgba(7,16,12,.68) 100%),
+      radial-gradient(circle at top right, rgba(241,173,29,.22), transparent 28%);
+  }
+
+  .ph-hero-inner{
+    position:relative;
+    z-index:2;
+    min-height:420px;
+    display:grid;
+    grid-template-columns:minmax(0, 1.1fr) minmax(0, .9fr);
+    gap:20px;
+    align-items:center;
+    padding:28px;
+  }
+
+  .ph-hero-copy{
+    color:#fff;
+    max-width:640px;
+  }
+
+  .ph-hero-copy .ph-badge{
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.16);
+    color:#fff;
+    backdrop-filter:blur(8px);
+  }
+
+  .ph-hero-title{
+    margin:16px 0 14px;
+    font-size:clamp(34px, 4vw, 58px);
+    line-height:1;
+    letter-spacing:-.05em;
+    color:#fff;
+    font-weight:900;
+  }
+
+  .ph-hero-title span{color:var(--ph-primary)}
+
+  .ph-hero-text{
+    margin:0 0 20px;
+    max-width:600px;
+    color:rgba(255,255,255,.86);
+    font-size:15px;
+    line-height:1.9;
+  }
+
+  .ph-hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:18px;
+  }
+
+  .ph-hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .ph-hero-meta span{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.14);
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+    backdrop-filter:blur(8px);
+  }
+
+  .ph-hero-meta i{color:var(--ph-primary)}
+
+  .ph-hero-side{
+    display:grid;
+    gap:14px;
+  }
+
+  .ph-mini-panel{
+    position:relative;
+    z-index:2;
+    padding:18px 18px;
+    border-radius:22px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.14);
+    backdrop-filter:blur(10px);
+    color:#fff;
+  }
+
+  .ph-mini-panel strong{
+    display:block;
+    font-size:17px;
+    margin-bottom:6px;
+  }
+
+  .ph-mini-panel p{
+    margin:0;
+    color:rgba(255,255,255,.82);
+    font-size:13px;
+    line-height:1.8;
+  }
+
+  .ph-mini-panel ul{
+    margin:10px 0 0;
+    padding-left:18px;
+    color:rgba(255,255,255,.82);
+    font-size:13px;
+    line-height:1.75;
+  }
+
+  /* STORY SPLIT */
+  .ph-split{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+    gap:20px;
+    align-items:stretch;
+  }
+
+  .ph-panel{
+    background:#fff;
+    border:1px solid var(--ph-border);
+    border-radius:30px;
+    padding:28px;
+    box-shadow:var(--ph-shadow-xs);
+  }
+
+  .ph-panel-dark{
+    background:
+      radial-gradient(circle at right bottom, rgba(241,173,29,.22), transparent 34%),
+      linear-gradient(145deg, #1F412F, #102419);
+    border:none;
+    color:#fff;
+    box-shadow:var(--ph-shadow-lg);
+  }
+
+  .ph-panel h3,
+  .ph-panel-dark h3{
+    margin:12px 0 10px;
+    font-size:30px;
+    line-height:1.08;
+    letter-spacing:-.03em;
+  }
+
+  .ph-panel p{
+    margin:0;
+    color:var(--ph-text);
+    font-size:15px;
+    line-height:1.9;
+  }
+
+  .ph-panel-dark p{
+    margin:0;
+    color:rgba(255,255,255,.86);
+    font-size:15px;
+    line-height:1.9;
+  }
+
+  .ph-feature-list{
+    display:grid;
+    gap:12px;
+    margin-top:20px;
+  }
+
+  .ph-feature-row{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:14px;
+    border-radius:18px;
+    background:var(--ph-soft-green);
+    border:1px solid rgba(31,65,47,.06);
+  }
+
+  .ph-feature-row i{
+    color:var(--ph-primary);
+    font-size:18px;
+    margin-top:2px;
+  }
+
+  .ph-feature-row strong{
+    display:block;
+    color:var(--ph-dark);
+    margin-bottom:3px;
+    font-size:15px;
+  }
+
+  .ph-feature-row span{
+    display:block;
+    color:var(--ph-text);
+    font-size:13px;
+    line-height:1.75;
+  }
+
+  .ph-dark-boxes{
+    display:grid;
+    gap:12px;
+    margin-top:22px;
+  }
+
+  .ph-dark-box{
+    padding:16px;
+    border-radius:18px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.10);
+  }
+
+  .ph-dark-box strong{
+    display:block;
+    color:#fff;
+    margin-bottom:4px;
+    font-size:15px;
+  }
+
+  .ph-dark-box span{
+    display:block;
+    color:rgba(255,255,255,.78);
+    font-size:13px;
+    line-height:1.75;
+  }
+
+  /* TIMELINE */
+  .ph-timeline{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:14px;
+  }
+
+  .ph-timeline::before{
+    content:"";
+    position:absolute;
+    top:26px;
+    left:6%;
+    right:6%;
+    height:2px;
+    background:linear-gradient(90deg, rgba(31,65,47,.18), rgba(241,173,29,.55));
+  }
+
+  .ph-step{
+    position:relative;
+    padding-top:14px;
+  }
+
+  .ph-step-no{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    color:var(--ph-dark);
+    border:3px solid var(--ph-primary);
+    font-size:14px;
+    font-weight:900;
+    box-shadow:var(--ph-shadow-xs);
+    margin:0 auto 16px;
+    position:relative;
+    z-index:2;
+  }
+
+  .ph-step-card{
+    background:#fff;
+    border:1px solid var(--ph-border);
+    border-radius:24px;
+    padding:20px;
+    box-shadow:var(--ph-shadow-xs);
+    text-align:center;
+    height:100%;
+  }
+
+  .ph-step-card h3{
+    margin:0 0 8px;
+    font-size:18px;
+    color:var(--ph-dark);
+  }
+
+  .ph-step-card p{
+    margin:0;
+    color:var(--ph-text);
+    font-size:13px;
+    line-height:1.8;
+  }
+
+  /* QUALITY TABLE */
+  .ph-table-card{
+    overflow:auto;
+  }
+
+  .ph-table{
+    width:100%;
+    min-width:620px;
+    border-collapse:collapse;
+    font-size:14px;
+  }
+
+  .ph-table thead tr{
+    background:linear-gradient(135deg, #1F412F, #102419);
+    color:#FEF0D3;
+  }
+
+  .ph-table th,
+  .ph-table td{
+    text-align:left;
+    padding:14px 16px;
+  }
+
+  .ph-table th{
+    font-weight:800;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+
+  .ph-table tbody tr:nth-child(odd){
+    background:#fff;
+  }
+
+  .ph-table tbody tr:nth-child(even){
+    background:rgba(254,240,211,.34);
+  }
+
+  .ph-table tbody td:first-child{
+    font-weight:800;
+    color:var(--ph-dark);
+  }
+
+  .ph-note{
+    margin-top:10px;
+    color:#666;
+    font-size:12px;
+    line-height:1.8;
+  }
+
+  /* TEAM */
+  .ph-team-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-bottom:1px solid var(--ph-border);
+  }
+
+  .ph-team-body{
+    padding:20px;
+  }
+
+  .ph-team-body h3{
+    margin:0 0 4px;
+    font-size:18px;
+    color:var(--ph-dark);
+  }
+
+  .ph-team-body small{
+    display:block;
+    font-size:12px;
+    font-weight:800;
+    color:#8a8a8a;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+
+  .ph-team-body p{
+    margin:0;
+    color:var(--ph-text);
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  /* FAQ */
+  .ph-faq{
+    display:grid;
+    gap:12px;
+  }
+
+  .ph-faq-item{
+    background:#fff;
+    border:1px solid var(--ph-border);
+    border-radius:22px;
+    box-shadow:var(--ph-shadow-xs);
+    overflow:hidden;
+  }
+
+  .ph-faq-item details{width:100%}
+  .ph-faq-item summary{
+    list-style:none;
+    cursor:pointer;
+    padding:18px 20px;
+    position:relative;
+    font-size:15px;
+    font-weight:800;
+    color:var(--ph-dark);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .ph-faq-item summary::-webkit-details-marker{display:none}
+
+  .ph-faq-item summary i{
+    color:var(--ph-primary);
+    font-size:18px;
+  }
+
+  .ph-faq-item summary::after{
+    content:"+";
+    position:absolute;
+    right:20px;
+    font-size:20px;
+    color:#666;
+    font-weight:700;
+  }
+
+  .ph-faq-item details[open] summary::after{
+    content:"–";
+  }
+
+  .ph-faq-item details[open] summary{
+    background:rgba(241,173,29,.08);
+  }
+
+  .ph-faq-answer{
+    padding:0 20px 18px 48px;
+    color:var(--ph-text);
+    font-size:14px;
+    line-height:1.85;
+  }
+
+  /* CTA */
+  .ph-cta{
+    border-radius:32px;
+    padding:32px;
+    background:
+      radial-gradient(circle at top right, rgba(241,173,29,.24), transparent 35%),
+      linear-gradient(135deg, #1F412F, #102419);
+    color:#fff;
+    box-shadow:var(--ph-shadow-lg);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+
+  .ph-cta h2,
+  .ph-cta h3{
+    margin:0 0 8px;
+    font-size:32px;
+    line-height:1.06;
+    letter-spacing:-.03em;
+  }
+
+  .ph-cta p{
+    margin:0;
+    color:rgba(255,255,255,.84);
+    font-size:15px;
+    line-height:1.85;
+    max-width:760px;
+  }
+
+  .ph-cta-actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  /* REVEAL */
+  .ph-reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+
+  .ph-reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:1100px){
+    .ph-hero-inner,
+    .ph-split{
+      grid-template-columns:1fr;
+    }
+
+    .ph-grid-4{
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+
+    .ph-grid-3{
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+
+    .ph-timeline{
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+
+    .ph-timeline::before{
+      display:none;
+    }
+  }
+
+  @media (max-width:768px){
+    .ph-grid-4,
+    .ph-grid-3,
+    .ph-grid-2,
+    .ph-timeline{
+      grid-template-columns:1fr;
+    }
+
+    .ph-section{
+      padding:26px 0;
+    }
+
+    .ph-hero{
+      min-height:auto;
+      border-radius:24px;
+    }
+
+    .ph-hero-inner{
+      min-height:auto;
+      padding:20px;
+    }
+
+    .ph-panel,
+    .ph-card-body,
+    .ph-step-card{
+      padding:20px;
+    }
+
+    .ph-team-card img{
+      height:200px;
+    }
+
+    .ph-cta{
+      padding:24px 20px;
+      border-radius:24px;
+    }
+
+    .ph-cta h2,
+    .ph-cta h3{
+      font-size:28px;
+    }
+  }
+
+  @media (max-width:520px){
+    .ph-hero-actions,
+    .ph-cta-actions{
+      flex-direction:column;
+      align-items:stretch;
+    }
+
+    .ph-hero-actions .ph-btn,
+    .ph-cta-actions .ph-btn{
+      width:100%;
+    }
+
+    .ph-hero-meta{
+      flex-direction:column;
+    }
+  }
+</style>
+
+<div class="ph-about-page">
+  <!-- HERO -->
+  <section class="ph-section" style="padding-top:0;">
+    <div class="ph-wrap">
+      <div class="ph-hero ph-reveal">
+        <div class="ph-hero-media">
+          <img src="{% static 'media/about-hero.jpg' %}" alt="Beekeeping and honey jars">
+        </div>
+        <div class="ph-hero-overlay"></div>
+
+        <div class="ph-hero-inner">
+          <div class="ph-hero-copy">
+            <span class="ph-badge">
+              <i class="ri-sparkling-line"></i>
+              Our Story • Our Promise
+            </span>
+
+            <h1 class="ph-hero-title">
+              About <span>Precious Honey</span>
+            </h1>
+
+            <p class="ph-hero-text">
+              Pure, traceable honey from Tanzania — crafted with care, science, and community. Every jar connects beekeepers, ecosystems, and your table with authenticity, quality, and trust.
+            </p>
+
+            <div class="ph-hero-actions">
+              <a class="ph-btn ph-btn-primary" href="https://wa.me/255710891288" target="_blank" rel="noopener">
+                <i class="ri-whatsapp-line"></i> WhatsApp Order
+              </a>
+              <a class="ph-btn ph-btn-light" href="#faq">
+                <i class="ri-question-line"></i> Read FAQs
+              </a>
+            </div>
+
+            <div class="ph-hero-meta">
+              <span><i class="ri-calendar-check-line"></i> Founded: 22 Jun 2023</span>
+              <span><i class="ri-map-pin-line"></i> Njombe, Tanzania</span>
+            </div>
+          </div>
+
+          <div class="ph-hero-side">
+            <div class="ph-mini-panel">
+              <strong>Company Snapshot</strong>
+              <p>
+                Njombe-based producer of premium organic honey, working with trained smallholder beekeepers across Tanzania’s Southern Highlands.
+              </p>
+            </div>
+
+            <div class="ph-mini-panel">
+              <strong>What Makes Us Different</strong>
+              <ul>
+                <li>Fair pricing and beekeeper empowerment.</li>
+                <li>Quality controls and careful handling.</li>
+                <li>Batch traceability and customer trust.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="ph-section">
+    <div class="ph-wrap">
+      <div class="ph-section-head ph-reveal">
+        <span class="ph-badge">
+          <i class="ri-book-open-line"></i>
+          Our Story
+        </span>
+        <h2>Where Precious Honey Began</h2>
+        <p>
+          A simple belief guides us: authentic honey should be easy to trust, easy to trace, and meaningful to the communities that produce it.
+        </p>
+      </div>
+
+      <div class="ph-split">
+        <div class="ph-panel ph-reveal">
+          <span class="ph-badge">
+            <i class="ri-seedling-line"></i>
+            Roots in Community
+          </span>
+          <h3>Built on integrity, quality, and local partnership</h3>
+          <p>
+            Precious Honey started with a commitment to connect Tanzanian households and businesses to honey that is both genuine and transparent. We collaborate with trained beekeepers in different regions, pay fair prices, and invest in better practices so that every jar supports families, ecosystems, and long-term trust.
+          </p>
+
+          <div class="ph-feature-list">
+            <div class="ph-feature-row">
+              <i class="ri-hand-heart-line"></i>
+              <div>
+                <strong>Ethical sourcing</strong>
+                <span>We value fair and timely payments for partner beekeepers.</span>
+              </div>
+            </div>
+
+            <div class="ph-feature-row">
+              <i class="ri-shield-check-line"></i>
+              <div>
+                <strong>Training & hygiene</strong>
+                <span>We encourage better hive hygiene and responsible harvesting practices.</span>
+              </div>
+            </div>
+
+            <div class="ph-feature-row">
+              <i class="ri-flask-line"></i>
+              <div>
+                <strong>Quality-minded handling</strong>
+                <span>We care about moisture, clarity, flavor, and product integrity.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ph-panel ph-panel-dark ph-reveal">
+          <span class="ph-badge" style="background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.12);">
+            <i class="ri-shield-star-line"></i>
+            Our Promise
+          </span>
+          <h3>Honey you can confidently bring to your table</h3>
+          <p>
+            We prioritize health, flavor, and integrity. Each batch is recorded, checked, and labeled so you can trust what is inside the jar — today and tomorrow.
+          </p>
+
+          <div class="ph-dark-boxes">
+            <div class="ph-dark-box">
+              <strong>100% Natural</strong>
+              <span>We focus on purity and authenticity in every batch we prepare.</span>
+            </div>
+            <div class="ph-dark-box">
+              <strong>No Additives</strong>
+              <span>Clean product presentation with no unnecessary additions.</span>
+            </div>
+            <div class="ph-dark-box">
+              <strong>Batch Traceability</strong>
+              <span>Internal batch records help us improve quality and transparency.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACEABILITY -->
+  <section class="ph-section">
+    <div class="ph-wrap">
+      <div class="ph-section-head ph-reveal">
+        <span class="ph-badge">
+          <i class="ri-scan-line"></i>
+          Traceability
+        </span>
+        <h2>From Hive to Table</h2>
+        <p>
+          A clear and simple process helps us maintain confidence in quality at every stage of the journey.
+        </p>
+      </div>
+
+      <div class="ph-timeline">
+        <div class="ph-step ph-reveal">
+          <div class="ph-step-no">1</div>
+          <div class="ph-step-card">
+            <h3>Hive</h3>
+            <p>Harvesting at peak maturity with care for bee colonies and hive hygiene.</p>
+          </div>
+        </div>
+
+        <div class="ph-step ph-reveal">
+          <div class="ph-step-no">2</div>
+          <div class="ph-step-card">
+            <h3>Collection</h3>
+            <p>Honey is weighed, registered, and linked to internal batch records for source tracking.</p>
+          </div>
+        </div>
+
+        <div class="ph-step ph-reveal">
+          <div class="ph-step-no">3</div>
+          <div class="ph-step-card">
+            <h3>Quality</h3>
+            <p>Moisture and sensory checks plus clarity and purity review help keep standards strong.</p>
+          </div>
+        </div>
+
+        <div class="ph-step ph-reveal">
+          <div class="ph-step-no">4</div>
+          <div class="ph-step-card">
+            <h3>Packing</h3>
+            <p>Food-grade jars, secure sealing, and clear labeling support safe presentation and trust.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section class="ph-section" id="quality">
+    <div class="ph-wrap">
+      <div class="ph-section-head ph-reveal">
+        <span class="ph-badge">
+          <i class="ri-flask-line"></i>
+          Quality Benchmarks
+        </span>
+        <h2>Quality Parameters We Care About</h2>
+        <p>
+          We follow recognized honey quality principles used in the industry to guide our internal review and continuous improvement.
+        </p>
+      </div>
+
+      <div class="ph-card ph-table-card ph-reveal">
+        <div class="ph-card-body" style="padding-bottom:18px;">
+          <table class="ph-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Target</th>
+                <th>Why It Matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Moisture</td>
+                <td>≤ 20%</td>
+                <td>Helps reduce fermentation risk and supports better shelf life and taste.</td>
+              </tr>
+              <tr>
+                <td>HMF (freshness indicator)</td>
+                <td>&lt; 40 mg/kg</td>
+                <td>Lower levels generally suggest gentler heating and fresher handling.</td>
+              </tr>
+              <tr>
+                <td>Free Acidity</td>
+                <td>&lt;= 50 meq/kg</td>
+                <td>Supports flavor stability and helps assess authenticity and storage condition.</td>
+              </tr>
+              <tr>
+                <td>Diastase Activity</td>
+                <td>≥ 8 on the Schade scale</td>
+                <td>Indicates the presence of natural enzymes associated with real honey.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="ph-note">
+            Note: Targets may vary by floral source and regulatory standard. We log batch values for internal review and ongoing quality improvement.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES / IMPACT -->
+  <section class="ph-section">
+    <div class="ph-wrap">
+      <div class="ph-section-head ph-reveal">
+        <span class="ph-badge">
+          <i class="ri-earth-line"></i>
+          Impact & Sustainability
+        </span>
+        <h2>Better livelihoods. Healthier ecosystems.</h2>
+        <p>
+          Our work is not only about honey. It is also about protecting pollinators, supporting communities, and improving livelihoods through fair and sustainable business.
+        </p>
+      </div>
+
+      <div class="ph-grid ph-grid-3">
+        <div class="ph-card ph-reveal">
+          <div class="ph-card-body">
+            <div class="ph-card-icon"><i class="ri-hand-heart-line"></i></div>
+            <h3>Beekeeper Income</h3>
+            <p>
+              Fair pricing and reliable offtake improve livelihoods, reduce uncertainty, and strengthen beekeeping as a real business opportunity.
+            </p>
+          </div>
+        </div>
+
+        <div class="ph-card ph-reveal">
+          <div class="ph-card-body">
+            <div class="ph-card-icon"><i class="ri-plant-line"></i></div>
+            <h3>Biodiversity</h3>
+            <p>
+              Bees support pollination, local agriculture, and wild plant ecosystems that keep landscapes productive and healthy.
+            </p>
+          </div>
+        </div>
+
+        <div class="ph-card ph-reveal">
+          <div class="ph-card-body">
+            <div class="ph-card-icon"><i class="ri-recycle-line"></i></div>
+            <h3>Packaging & Care</h3>
+            <p>
+              We promote better packaging choices, careful storage, and customer awareness around handling and product preservation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERSHIP CTA -->
+  <section class="ph-section" id="program">
+    <div class="ph-wrap">
+      <div class="ph-cta ph-reveal">
+        <div>
+          <h3>Beekeeper Partnership Program</h3>
+          <p>
+            Training, transparent grading, and prompt payments. Join us to grow both quality and yield while building a stronger honey ecosystem.
+          </p>
+        </div>
+        <div class="ph-cta-actions">
+          <a class="ph-btn ph-btn-primary" href="mailto:worntechinfo@gmail.com">
+            <i class="ri-mail-line"></i> Apply Now
+          </a>
+          <a class="ph-btn ph-btn-light" href="#quality">
+            <i class="ri-flask-line"></i> Quality Basics
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="ph-section">
+  <div class="ph-wrap">
+    <div class="ph-section-head ph-reveal">
+      <span class="ph-badge">
+        <i class="ri-group-line"></i>
+        Our Team
+      </span>
+      <h2>People behind the quality</h2>
+      <p>
+        Meet the leadership team driving Precious Honey forward through strategy, production excellence, financial discipline, and market growth.
+      </p>
+    </div>
+
+    <div class="ph-grid ph-grid-4">
+      <div class="ph-card ph-team-card ph-reveal">
+        <img src="{% static 'web/images/2.jpg' %}" alt="Pius Mahozi - Chief Executive Officer">
+        <div class="ph-team-body">
+          <h3>Pius Mahozi</h3>
+          <small>Chief Executive Officer (C.E.O)</small>
+          <p>
+            Provides overall strategic leadership and long-term direction for Precious Honey. He oversees business growth, partnerships, operational vision, and decision-making to ensure the company continues to build a strong brand, deliver trusted products, and create lasting impact for customers and partner beekeepers.
+          </p>
+        </div>
+      </div>
+
+      <div class="ph-card ph-team-card ph-reveal">
+        <img src="{% static 'web/images/3.jpg' %}" alt="Aggrey Sanga - Factory Manager">
+        <div class="ph-team-body">
+          <h3>Aggrey Sanga</h3>
+          <small>Factory Manager</small>
+          <p>
+            Leads the factory operations and supervises day-to-day production processes to maintain quality, efficiency, and consistency. He is responsible for production standards, handling procedures, team coordination, and making sure every batch is processed, packed, and prepared in line with Precious Honey’s quality expectations.
+          </p>
+        </div>
+      </div>
+
+      <div class="ph-card ph-team-card ph-reveal">
+        <img src="{% static 'web/images/4.jpg' %}" alt="Zilpa Helbert Nziku - Chief Finance Manager">
+        <div class="ph-team-body">
+          <h3>Zilpa Helbert Nziku</h3>
+          <small>Chief Finance Manager</small>
+          <p>
+            Oversees the financial planning and control of the business, ensuring stability, accountability, and sustainable growth. She manages budgeting, financial reporting, cash flow oversight, and resource allocation, helping the company make sound financial decisions that support both operations and expansion.
+          </p>
+        </div>
+      </div>
+
+      <div class="ph-card ph-team-card ph-reveal">
+        <img src="{% static 'web/images/1.jpg' %}" alt="Godbless Mvula - Marketing Officer">
+        <div class="ph-team-body">
+          <h3>Godbless Mvula</h3>
+          <small>Marketing Officer</small>
+          <p>
+            Drives brand visibility, customer engagement, and market expansion for Precious Honey. He is responsible for promoting the company’s products, building customer relationships, identifying sales opportunities, and strengthening the brand presence across digital platforms, retail channels, and business partnerships.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- FAQ -->
+  <section class="ph-section" id="faq">
+    <div class="ph-wrap">
+      <div class="ph-section-head ph-reveal">
+        <span class="ph-badge">
+          <i class="ri-question-line"></i>
+          FAQ
+        </span>
+        <h2>Frequently Asked Questions</h2>
+        <p>
+          Quick answers about sourcing, traceability, quality handling, and delivery.
+        </p>
+      </div>
+
+      <div class="ph-faq">
+        <div class="ph-faq-item ph-reveal">
+          <details>
+            <summary><i class="ri-map-pin-line"></i> Where do you source your honey?</summary>
+            <div class="ph-faq-answer">
+              We work with partner beekeepers in multiple Tanzanian regions who are trained on hygiene, safe harvesting, and quality practices.
+            </div>
+          </details>
+        </div>
+
+        <div class="ph-faq-item ph-reveal">
+          <details>
+            <summary><i class="ri-scan-line"></i> How can I trace my jar?</summary>
+            <div class="ph-faq-answer">
+              Every batch has internal batch identification. Reach out with your batch number for trace information and handling notes.
+            </div>
+          </details>
+        </div>
+
+        <div class="ph-faq-item ph-reveal">
+          <details>
+            <summary><i class="ri-truck-line"></i> Do you deliver nationwide?</summary>
+            <div class="ph-faq-answer">
+              Yes. We can arrange delivery across Tanzania depending on your location and order size.
+            </div>
+          </details>
+        </div>
+
+        <div class="ph-faq-item ph-reveal">
+          <details>
+            <summary><i class="ri-thermometer-line"></i> Does heat affect honey quality?</summary>
+            <div class="ph-faq-answer">
+              Yes. Excess heat can reduce aroma and natural enzyme activity. That is why we pay attention to handling, storage, and customer guidance.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="ph-section" style="padding-bottom:0;">
+    <div class="ph-wrap">
+      <div class="ph-cta ph-reveal">
+        <div>
+          <h2>Ready for authentic honey?</h2>
+          <p>
+            Order retail quantities or ask for wholesale price lists for your shop, hotel, institution, or distribution business.
+          </p>
+        </div>
+        <div class="ph-cta-actions">
+          <a class="ph-btn ph-btn-primary" href="https://wa.me/255710891288" target="_blank" rel="noopener">
+            <i class="ri-whatsapp-line"></i> Order via WhatsApp
+          </a>
+          <a class="ph-btn ph-btn-light" href="#top">
+            <i class="ri-arrow-up-line"></i> Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const reveals = document.querySelectorAll(".ph-reveal");
+
+    const observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(function(el){
+      observer.observe(el);
+    });
+  });
+</script>
+{% endblock %}

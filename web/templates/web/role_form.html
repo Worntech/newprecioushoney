@@ -1,0 +1,97 @@
+{% extends 'web/base.html' %}
+{% load app_permissions %}
+
+{% block content %}
+
+{% if form.instance.pk and request.user|has_app_perm:"roles.update" or not form.instance.pk and request.user|has_app_perm:"roles.create" %}
+
+<div class="container-fluid py-4">
+    <div class="mb-4">
+        <h4 class="fw-bold mb-1">{{ title }}</h4>
+        <p class="text-muted mb-0">Select permissions that belong to this role.</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Role Name</label>
+                    {{ form.name }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    {{ form.description }}
+                </div>
+
+                <div class="form-check">
+                    {{ form.is_active }}
+                    <label class="form-check-label">Active</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <strong>Permissions</strong>
+            </div>
+            <div class="card-body">
+                {% for module, permissions in permissions_by_module.items %}
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-uppercase text-muted">{{ module }}</h6>
+                        <div class="row">
+                            {% for permission in permissions %}
+                                <div class="col-md-4 mb-2">
+                                    <label class="border rounded p-2 d-block">
+                                        <input type="checkbox"
+                                               name="permissions"
+                                               value="{{ permission.id }}"
+                                               {% if permission in form.instance.permissions.all %}checked{% endif %}>
+                                        <strong>{{ permission.name }}</strong><br>
+                                        <small class="text-muted">{{ permission.code }}</small>
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-warning">Save Role</button>
+
+            {% if request.user|has_app_perm:"roles.view" %}
+            <a href="{% url 'web:role_list' %}" class="btn btn-outline-secondary">Cancel</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+{% else %}
+
+<div class="app-body">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body text-center py-5">
+            <i class="ri-shield-cross-line display-4 text-danger"></i>
+
+            {% if form.instance.pk %}
+                <h4 class="mt-3">You do not have permission to update roles.</h4>
+                <p class="text-muted mb-0">
+                    Required permission: <code>roles.update</code>
+                </p>
+            {% else %}
+                <h4 class="mt-3">You do not have permission to create roles.</h4>
+                <p class="text-muted mb-0">
+                    Required permission: <code>roles.create</code>
+                </p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,635 @@
+{% load static %}
+{% load humanize %}
+{% load app_permissions %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Purchase Receipt #{{ purchase.id }}</title>
+
+  <style>
+    :root {
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #111827;
+      --soft: #f8fafc;
+      --card: #ffffff;
+      --honey: #fbbf24;
+      --honey-dark: #f59e0b;
+      --danger-bg: #fff5f5;
+      --danger-border: #fecaca;
+      --danger-text: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--text);
+      font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .col {
+      flex: 1 1 0;
+    }
+
+    .col-6 {
+      flex: 0 0 calc(50% - 8px);
+    }
+
+    .text-end {
+      text-align: right;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-muted {
+      color: var(--muted);
+    }
+
+    .fw-semibold {
+      font-weight: 600;
+    }
+
+    .fw-bold {
+      font-weight: 700;
+    }
+
+    .small {
+      font-size: 12px;
+    }
+
+    .mb-0 {
+      margin-bottom: 0;
+    }
+
+    .mb-1 {
+      margin-bottom: 4px;
+    }
+
+    .mb-2 {
+      margin-bottom: 8px;
+    }
+
+    .mb-3 {
+      margin-bottom: 12px;
+    }
+
+    .mb-4 {
+      margin-bottom: 16px;
+    }
+
+    .mt-2 {
+      margin-top: 8px;
+    }
+
+    .mt-3 {
+      margin-top: 12px;
+    }
+
+    .mt-4 {
+      margin-top: 16px;
+    }
+
+    .gap-2 {
+      gap: 8px;
+    }
+
+    .gap-3 {
+      gap: 12px;
+    }
+
+    .border-bottom {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .d-flex {
+      display: flex;
+      align-items: center;
+    }
+
+    .align-start {
+      align-items: flex-start;
+    }
+
+    .justify-between {
+      justify-content: space-between;
+    }
+
+    .wrap {
+      flex-wrap: wrap;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      margin: 0 0 6px 0;
+      line-height: 1.25;
+    }
+
+    h4 {
+      font-size: 20px;
+    }
+
+    h5 {
+      font-size: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+    }
+
+    .card-body {
+      padding: 12px;
+    }
+
+    .receipt-title {
+      text-align: center;
+      margin: 14px 0 18px;
+    }
+
+    .receipt-title h3 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: .08em;
+      color: var(--accent);
+    }
+
+    .receipt-title .line {
+      width: 80px;
+      height: 3px;
+      background: var(--honey);
+      margin: 8px auto 0;
+      border-radius: 999px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      height: 70px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .seller {
+      text-align: right;
+    }
+
+    .table-wrap {
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      background: var(--soft);
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th,
+    td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tfoot th,
+    tfoot td {
+      background: var(--soft);
+      font-weight: 700;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .chip.pending {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .chip.paid,
+    .chip.completed,
+    .chip.correct {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .chip.cancelled,
+    .chip.incorrect,
+    .chip.declined {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .btn.primary {
+      background: var(--honey);
+      color: #111827;
+      border-color: var(--honey-dark);
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      filter: brightness(0.98);
+    }
+
+    .signature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .signature-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 110px;
+    }
+
+    .signature-line {
+      margin-top: 34px;
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .no-access {
+      max-width: 680px;
+      margin: 80px auto;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      color: var(--danger-text);
+    }
+
+    .no-access h2 {
+      margin-bottom: 8px;
+    }
+
+    @media print {
+      .actions {
+        display: none !important;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .container {
+        margin: 0 auto;
+        max-width: 900px;
+      }
+
+      .card {
+        box-shadow: none;
+      }
+
+      a[href]:after {
+        content: "";
+      }
+    }
+
+    @media (max-width: 700px) {
+      .seller {
+        text-align: left;
+        margin-top: 8px;
+      }
+
+      .col-6 {
+        flex: 1 1 100%;
+      }
+
+      .text-end {
+        text-align: left;
+      }
+
+      .signature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+{% if request.user|has_app_perm:"purchases.print" %}
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="d-flex align-start justify-between wrap border-bottom mb-3" style="padding-bottom:12px;">
+      <div class="brand">
+        <img src="{% static 'web/images/logo6.jpg' %}" alt="Precious Honey Logo">
+
+        <div>
+          <h4 class="mb-0">Precious Honey Services</h4>
+          <div>P.O. Box 4125, Njombe</div>
+          <div>Joshoni street, House No. 33</div>
+          <div>Songea of road, Mji mwema ward</div>
+          <div>+255 7699 400 959</div>
+          <div>info@precioushoney.co.tz</div>
+          <div>www.precioushoney.co.tz</div>
+        </div>
+      </div>
+
+      <div class="seller small">
+        <div class="fw-semibold">Seller / Farmer</div>
+        <div class="fw-semibold">
+          {{ purchase.farmer.first_name }}
+          {% if purchase.farmer.middle_name %}{{ purchase.farmer.middle_name }}{% endif %}
+          {{ purchase.farmer.last_name }}
+        </div>
+
+        {% if purchase.farmer.phone %}
+          <div>Phone: {{ purchase.farmer.phone }}</div>
+        {% endif %}
+
+        {% if purchase.farmer.village %}
+          <div>Village: {{ purchase.farmer.village }}</div>
+        {% endif %}
+
+        {% if purchase.farmer.ward %}
+          <div>Ward: {{ purchase.farmer.ward }}</div>
+        {% endif %}
+
+        {% if purchase.farmer.district %}
+          <div>District: {{ purchase.farmer.district }}</div>
+        {% endif %}
+
+        {% if purchase.farmer.region %}
+          <div>Region: {{ purchase.farmer.region }}</div>
+        {% endif %}
+
+        {% if purchase.farmer.national_id %}
+          <div>National ID: {{ purchase.farmer.national_id }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+
+    <!-- Receipt Title -->
+    <div class="receipt-title">
+      <h3>PURCHASE RECEIPT</h3>
+      <div class="line"></div>
+      <div class="text-muted small mt-2">Official purchase receipt</div>
+    </div>
+
+
+    <!-- Title + Meta -->
+    <div class="d-flex justify-between wrap gap-2 mb-2">
+      <div>
+        <h5 class="mb-0">Purchase Receipt</h5>
+        <div class="text-muted small">Receipt generated from Precious Honey Management System</div>
+      </div>
+
+      <div class="text-end small">
+        <div>
+          <span class="text-muted">Purchase #</span>
+          <span class="fw-semibold">{{ purchase.id }}</span>
+        </div>
+
+        <div>
+          <span class="text-muted">Date:</span>
+          {{ purchase.purchase_date|date:"d M Y H:i" }}
+        </div>
+
+        <div>
+          <span class="text-muted">Printed:</span>
+          {% now "d M Y H:i" %}
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Buyer + Summary -->
+    <div class="row">
+      <div class="col-6">
+        <div class="card">
+          <div class="card-body">
+            <div class="fw-semibold mb-1">Buyer</div>
+            <div class="small">
+              <div class="fw-semibold">Precious Honey Services</div>
+              <div>P.O. Box 4125, Njombe</div>
+              <div>Joshoni street, House No. 33</div>
+              <div>Songea of road, Mji mwema ward</div>
+              <div>+255 7699 400 959</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6">
+        <div class="card">
+          <div class="card-body">
+            <div class="fw-semibold mb-1">Summary</div>
+
+            <div class="d-flex justify-between">
+              <span class="text-muted small">Status:</span>
+              {% if purchase.status == "paid" or purchase.status == "completed" or purchase.status == "correct" %}
+                <span class="chip completed">{{ purchase.status|default:"pending"|title }}</span>
+              {% elif purchase.status == "cancelled" or purchase.status == "declined" or purchase.status == "incorrect" %}
+                <span class="chip declined">{{ purchase.status|default:"pending"|title }}</span>
+              {% else %}
+                <span class="chip pending">{{ purchase.status|default:"pending"|title }}</span>
+              {% endif %}
+            </div>
+
+            <div class="d-flex justify-between">
+              <span class="text-muted small">Created By:</span>
+              <span class="fw-semibold small">{{ purchase.created_by|default:"—" }}</span>
+            </div>
+
+            <div class="d-flex justify-between">
+              <span class="text-muted small">Items:</span>
+              <span class="fw-semibold small">{{ purchase.items.count }}</span>
+            </div>
+
+            <div class="d-flex justify-between">
+              <span class="text-muted small">Grand Total:</span>
+              <span class="fw-semibold small">
+                TZS {{ purchase.total_amount|default:0|floatformat:0|intcomma }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Items Table -->
+    <div class="card mt-3">
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th class="text-center" style="width:110px;">Quantity</th>
+                <th class="text-end" style="width:140px;">Unit Price (TZS)</th>
+                <th class="text-end" style="width:160px;">Total (TZS)</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for item in purchase.items.all %}
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ item.product_name }}</div>
+
+                  {% if item.barcode_data %}
+                    <div class="text-muted small">
+                      Barcode: {{ item.barcode_data }}
+                    </div>
+                  {% endif %}
+                </td>
+
+                <td class="text-center">
+                  {{ item.quantity|default:0|floatformat:0|intcomma }}
+                </td>
+
+                <td class="text-end">
+                  {{ item.unit_price|default:0|floatformat:0|intcomma }}
+                </td>
+
+                <td class="text-end">
+                  {{ item.total_price|default:0|floatformat:0|intcomma }}
+                </td>
+              </tr>
+
+              {% empty %}
+              <tr>
+                <td colspan="4" class="text-center text-muted">
+                  No items
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+
+            <tfoot>
+              <tr>
+                <th colspan="3" class="text-end">Grand Total</th>
+                <th class="text-end">
+                  {{ purchase.total_amount|default:0|floatformat:0|intcomma }}
+                </th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Signatures -->
+    <div class="signature-grid">
+      <div class="signature-box">
+        <div class="fw-semibold">Received / Checked By</div>
+        <div class="signature-line">Name / Signature / Date</div>
+      </div>
+
+      <div class="signature-box">
+        <div class="fw-semibold">Seller / Farmer Confirmation</div>
+        <div class="signature-line">Name / Signature / Date</div>
+      </div>
+    </div>
+
+
+    <!-- Footer -->
+    <div class="text-center mt-3">
+      <div>Thank you for your business.</div>
+      <div class="text-muted small">
+        This receipt is computer generated from Precious Honey Management System.
+      </div>
+    </div>
+
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="btn" onclick="history.back()">← Back</button>
+      <button class="btn primary" onclick="window.print()">Print Receipt</button>
+    </div>
+
+  </div>
+
+{% else %}
+
+  <div class="no-access">
+    <h2>No Access</h2>
+    <p>You do not have permission to print purchase receipts.</p>
+    <p>Required permission: <code>purchases.print</code></p>
+
+    <div class="actions">
+      <button class="btn" onclick="history.back()">← Back</button>
+    </div>
+  </div>
+
+{% endif %}
+
+</body>
+</html>

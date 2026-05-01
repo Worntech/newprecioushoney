@@ -1,0 +1,161 @@
+{% extends "web/base.html" %}
+{% load app_permissions %}
+
+{% block title %}Delete Product | Precious Honey{% endblock %}
+
+{% block content %}
+
+{% if request.user|has_app_perm:"products.delete" %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+
+    {% if request.user|has_app_perm:"products.view" %}
+    <li class="breadcrumb-item">
+      <a href="{% url 'web:product_list' %}">Products</a>
+    </li>
+    {% endif %}
+
+    <li class="breadcrumb-item text-danger" aria-current="page">
+      Delete Product
+    </li>
+  </ol>
+
+  <div class="ms-auto d-lg-flex d-none flex-row">
+    {% if request.user|has_app_perm:"products.view" %}
+    <a href="{% url 'web:product_list' %}" class="btn btn-sm btn-outline-secondary">
+      <i class="ri-arrow-left-line me-1"></i>
+      Back to Products
+    </a>
+    {% endif %}
+  </div>
+</div>
+
+
+<div class="app-body">
+
+  <div class="row justify-content-center">
+    <div class="col-xl-7 col-lg-8 col-md-10">
+
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-danger text-white">
+          <h5 class="card-title mb-0 fw-bold">
+            <i class="ri-delete-bin-line me-1"></i>
+            Delete Product
+          </h5>
+          <small>
+            Confirm before deleting this product from the system.
+          </small>
+        </div>
+
+        <div class="card-body">
+
+          <div class="alert alert-warning d-flex align-items-start gap-2">
+            <i class="ri-error-warning-line fs-4"></i>
+            <div>
+              <strong>Warning:</strong>
+              Are you sure you want to delete this product? This action may affect product records and related stock history.
+            </div>
+          </div>
+
+          <div class="border rounded-3 p-3 mb-3 bg-light">
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                <small class="text-muted d-block">Product Name</small>
+                <strong>{{ product.name }}</strong>
+              </div>
+
+              {% if product.stock is not None %}
+              <div class="col-md-6">
+                <small class="text-muted d-block">Current Stock</small>
+                <strong>{{ product.stock }}</strong>
+              </div>
+              {% endif %}
+
+              {% if product.is_active is not None %}
+              <div class="col-md-6">
+                <small class="text-muted d-block">Status</small>
+                {% if product.is_active %}
+                  <span class="badge bg-success">Active</span>
+                {% else %}
+                  <span class="badge bg-secondary">Inactive</span>
+                {% endif %}
+              </div>
+              {% endif %}
+
+            </div>
+          </div>
+
+          <p class="text-muted mb-4">
+            Are you sure you want to delete
+            <strong class="text-danger">{{ product.name }}</strong>?
+          </p>
+
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="d-flex justify-content-end gap-2">
+
+              {% if request.user|has_app_perm:"products.view" %}
+              <a href="{% url 'web:product_list' %}" class="btn btn-outline-secondary">
+                <i class="ri-close-line me-1"></i>
+                Cancel
+              </a>
+              {% else %}
+              <a href="{% url 'web:home' %}" class="btn btn-outline-secondary">
+                <i class="ri-close-line me-1"></i>
+                Cancel
+              </a>
+              {% endif %}
+
+              <button type="submit" class="btn btn-danger">
+                <i class="ri-delete-bin-line me-1"></i>
+                Delete
+              </button>
+
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% else %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+    <li class="breadcrumb-item text-danger" aria-current="page">
+      No Access
+    </li>
+  </ol>
+</div>
+
+<div class="app-body">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+      <i class="ri-shield-cross-line display-4 text-danger"></i>
+      <h4 class="mt-3">You do not have permission to delete products.</h4>
+      <p class="text-muted mb-0">
+        Required permission: <code>products.delete</code>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

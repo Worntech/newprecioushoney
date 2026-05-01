@@ -1,0 +1,472 @@
+{% extends 'myweb/base1.html' %}
+{% load humanize %}
+
+{% block title %}Products | Precious Honey{% endblock %}
+
+{% block content %}
+<style>
+  .ph-products{
+    --ph-primary:#F1AD1D;
+    --ph-primary-dark:#d69412;
+    --ph-dark:#1F412F;
+    --ph-cream:#FEF0D3;
+    --ph-muted:#E5E4E3;
+    --ph-black:#000000;
+    --ph-white:#ffffff;
+    --ph-text:#595959;
+    --ph-border:#ececec;
+    --ph-soft:#fff9ef;
+    --ph-soft-green:#f5faf7;
+    --ph-radius-sm:14px;
+    --ph-radius:22px;
+    --ph-radius-lg:28px;
+    --ph-shadow-xs:0 6px 18px rgba(0,0,0,.04);
+    --ph-shadow-sm:0 10px 28px rgba(0,0,0,.06);
+    --ph-shadow:0 18px 50px rgba(0,0,0,.08);
+    color:var(--ph-black);
+  }
+
+  .ph-products *{box-sizing:border-box}
+
+  .ph-products a{
+    text-decoration:none;
+  }
+
+  .ph-products-header{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+
+  .ph-products-title-wrap h1{
+    margin:10px 0 8px;
+    color:var(--ph-dark);
+    font-size:clamp(28px, 3vw, 42px);
+    line-height:1.05;
+    letter-spacing:-.03em;
+  }
+
+  .ph-products-title-wrap p{
+    margin:0;
+    max-width:720px;
+    color:var(--ph-text);
+    font-size:15px;
+    line-height:1.8;
+  }
+
+  .ph-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 14px;
+    border-radius:999px;
+    background:rgba(241,173,29,.10);
+    border:1px solid rgba(241,173,29,.18);
+    color:var(--ph-dark);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+
+  .ph-badge i{
+    color:var(--ph-primary);
+    font-size:14px;
+  }
+
+  .ph-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border:none;
+    border-radius:999px;
+    padding:13px 20px;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.25s ease;
+    white-space:nowrap;
+  }
+
+  .ph-btn-primary{
+    background:linear-gradient(135deg, var(--ph-primary), var(--ph-primary-dark));
+    color:#171717;
+    box-shadow:0 14px 34px rgba(241,173,29,.28);
+  }
+
+  .ph-btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 18px 42px rgba(241,173,29,.36);
+  }
+
+  .ph-products-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:20px;
+  }
+
+  .ph-product-card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:100%;
+    background:#fff;
+    border:1px solid var(--ph-border);
+    border-radius:26px;
+    overflow:hidden;
+    box-shadow:var(--ph-shadow-xs);
+    transition:.3s ease;
+  }
+
+  .ph-product-card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--ph-shadow);
+    border-color:rgba(241,173,29,.28);
+  }
+
+  .ph-product-media{
+    position:relative;
+    height:260px;
+    min-height:260px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at top right, rgba(241,173,29,.14), transparent 30%),
+      linear-gradient(135deg, #fffdf8, #f7f7f7);
+    border-bottom:1px solid var(--ph-border);
+  }
+
+  .ph-product-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .45s ease;
+  }
+
+  .ph-product-card:hover .ph-product-media img{
+    transform:scale(1.05);
+  }
+
+  .ph-product-placeholder{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:10px;
+    color:var(--ph-dark);
+    background:
+      radial-gradient(circle at top right, rgba(241,173,29,.16), transparent 30%),
+      linear-gradient(135deg, #fffdf8, #f8f8f8);
+  }
+
+  .ph-product-placeholder i{
+    font-size:46px;
+    color:var(--ph-primary);
+  }
+
+  .ph-product-placeholder span{
+    font-size:14px;
+    font-weight:700;
+    color:#6a6a6a;
+  }
+
+  .ph-product-body{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    padding:20px;
+  }
+
+  .ph-product-top{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .ph-product-name{
+    margin:0 0 10px;
+    color:var(--ph-dark);
+    font-size:21px;
+    line-height:1.2;
+    font-weight:800;
+    min-height:50px;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+
+  .ph-product-desc{
+    margin:0 0 16px;
+    color:var(--ph-text);
+    font-size:14px;
+    line-height:1.85;
+    min-height:78px;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+
+  .ph-product-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+
+  .ph-price-label{
+    display:block;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#8a8a8a;
+    margin-bottom:4px;
+  }
+
+  .ph-price{
+    font-size:24px;
+    font-weight:900;
+    color:var(--ph-dark);
+    line-height:1;
+  }
+
+  .ph-stock-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 12px;
+    border-radius:999px;
+    background:var(--ph-soft);
+    border:1px solid rgba(241,173,29,.18);
+    color:#3b3b3b;
+    font-size:12px;
+    font-weight:700;
+  }
+
+  .ph-stock-chip i{
+    color:var(--ph-primary);
+    font-size:14px;
+  }
+
+  .ph-product-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-top:auto;
+  }
+
+  .ph-action{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border-radius:14px;
+    padding:12px 10px;
+    font-size:13px;
+    font-weight:800;
+    transition:.25s ease;
+    border:1px solid transparent;
+    text-align:center;
+  }
+
+  .ph-action-view{
+    background:var(--ph-dark);
+    color:#fff;
+    box-shadow:0 10px 24px rgba(31,65,47,.16);
+  }
+
+  .ph-action-view:hover{
+    background:#173225;
+    transform:translateY(-1px);
+  }
+
+  .ph-action-edit{
+    background:#fff9ef;
+    color:#8a5a00;
+    border-color:rgba(241,173,29,.20);
+  }
+
+  .ph-action-edit:hover{
+    background:#fff3d6;
+    transform:translateY(-1px);
+  }
+
+  .ph-action-delete{
+    background:#fff5f5;
+    color:#b42318;
+    border-color:rgba(180,35,24,.12);
+  }
+
+  .ph-action-delete:hover{
+    background:#ffe9e9;
+    transform:translateY(-1px);
+  }
+
+  .ph-empty{
+    padding:42px 24px;
+    border-radius:28px;
+    background:#fff;
+    border:1px dashed rgba(31,65,47,.16);
+    box-shadow:var(--ph-shadow-xs);
+    text-align:center;
+  }
+
+  .ph-empty-icon{
+    width:84px;
+    height:84px;
+    margin:0 auto 16px;
+    border-radius:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(241,173,29,.12);
+    color:var(--ph-primary);
+  }
+
+  .ph-empty-icon i{
+    font-size:36px;
+  }
+
+  .ph-empty h3{
+    margin:0 0 8px;
+    color:var(--ph-dark);
+    font-size:24px;
+  }
+
+  .ph-empty p{
+    margin:0 auto 18px;
+    max-width:560px;
+    color:var(--ph-text);
+    font-size:15px;
+    line-height:1.8;
+  }
+
+  @media (max-width:1100px){
+    .ph-products-grid{
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width:768px){
+    .ph-products-grid{
+      grid-template-columns:1fr;
+    }
+
+    .ph-product-media{
+      height:240px;
+      min-height:240px;
+    }
+  }
+
+  @media (max-width:520px){
+    .ph-product-actions{
+      grid-template-columns:1fr;
+    }
+
+    .ph-product-name{
+      min-height:auto;
+    }
+
+    .ph-product-desc{
+      min-height:auto;
+    }
+  }
+</style>
+
+<div class="ph-products">
+  <div class="ph-products-header">
+    <div class="ph-products-title-wrap">
+      <span class="ph-badge">
+        <i class="ri-store-2-line"></i>
+        Premium Collection
+      </span>
+      <h1>Our Products</h1>
+      <p>
+        Explore our premium honey products with a clean international presentation, consistent card sizes, and a professional shopping experience.
+      </p>
+    </div>
+
+    <a href="{% url 'myweb:product_create' %}" class="ph-btn ph-btn-primary">
+      <i class="ri-add-line"></i> Add Product
+    </a>
+  </div>
+
+  {% if products %}
+    <div class="ph-products-grid">
+      {% for product in products %}
+      <article class="ph-product-card">
+        <div class="ph-product-media">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+            <div class="ph-product-placeholder">
+              <i class="ri-image-line"></i>
+              <span>No product image</span>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="ph-product-body">
+          <div class="ph-product-top">
+            <h2 class="ph-product-name">{{ product.name }}</h2>
+            <p class="ph-product-desc">{{ product.description|truncatechars:120 }}</p>
+
+            <div class="ph-product-meta">
+              <div>
+                <span class="ph-price-label">Price</span>
+                <span class="ph-price">Tsh {{ product.price|floatformat:0|intcomma }}</span>
+              </div>
+
+              {% if product.sku %}
+              <span class="ph-stock-chip">
+                <i class="ri-price-tag-3-line"></i> {{ product.sku }}
+              </span>
+              {% else %}
+              <span class="ph-stock-chip">
+                <i class="ri-check-line"></i> Available
+              </span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="ph-product-actions">
+            <a href="{% url 'myweb:product_detail' product.pk %}" class="ph-action ph-action-view">
+              <i class="ri-eye-line"></i> View
+            </a>
+            <a href="{% url 'myweb:product_update' product.pk %}" class="ph-action ph-action-edit">
+              <i class="ri-edit-line"></i> Edit
+            </a>
+            <a href="{% url 'myweb:product_delete' product.pk %}" class="ph-action ph-action-delete">
+              <i class="ri-delete-bin-line"></i> Delete
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="ph-empty">
+      <div class="ph-empty-icon">
+        <i class="ri-shopping-basket-2-line"></i>
+      </div>
+      <h3>No products found</h3>
+      <p>
+        There are no products available yet. Start by adding your first Precious Honey product so it appears beautifully here.
+      </p>
+      <a href="{% url 'myweb:product_create' %}" class="ph-btn ph-btn-primary">
+        <i class="ri-add-line"></i> Add First Product
+      </a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

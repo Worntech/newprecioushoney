@@ -1,0 +1,205 @@
+{% extends "web/base.html" %}
+{% load app_permissions %}
+
+{% block title %}Search Customer | Precious Honey{% endblock %}
+
+{% block content %}
+
+{% if request.user|has_app_perm:"customers.view" and request.user|has_app_perm:"orders.create" %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+
+    {% if request.user|has_app_perm:"orders.view" %}
+    <li class="breadcrumb-item">
+      <a href="{% url 'web:order_list' %}">Orders</a>
+    </li>
+    {% endif %}
+
+    <li class="breadcrumb-item text-primary" aria-current="page">
+      Search Customer
+    </li>
+  </ol>
+
+  <div class="ms-auto d-lg-flex d-none flex-row">
+    <div class="d-flex flex-row gap-1 day-sorting">
+      {% if request.user|has_app_perm:"customers.create" %}
+      <a href="{% url 'web:customer_create' %}" class="btn btn-sm btn-outline-primary">
+        <i class="ri-user-add-line me-1"></i>
+        New Customer
+      </a>
+      {% endif %}
+
+      {% if request.user|has_app_perm:"orders.view" %}
+      <a href="{% url 'web:order_list' %}" class="btn btn-sm btn-outline-secondary">
+        <i class="ri-list-check me-1"></i>
+        Orders
+      </a>
+      {% endif %}
+
+      <button class="btn btn-sm btn-primary">
+        <i class="ri-search-line me-1"></i>
+        Search Customer
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<div class="app-body">
+
+  <div class="row justify-content-center">
+    <div class="col-xl-10 col-lg-11 col-md-12">
+
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <div>
+            <h5 class="card-title mb-0">
+              <i class="ri-user-search-line me-1 text-warning"></i>
+              Search Customer
+            </h5>
+            <small class="text-muted">
+              Search customer by name or email, then start a new order.
+            </small>
+          </div>
+
+          {% if request.user|has_app_perm:"customers.create" %}
+          <a href="{% url 'web:customer_create' %}" class="btn btn-warning text-dark fw-semibold">
+            <i class="ri-user-add-line me-1"></i>
+            Add Customer
+          </a>
+          {% endif %}
+        </div>
+
+        <div class="card-body">
+
+          <form method="get" class="mb-3">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="ri-search-line"></i>
+              </span>
+              <input type="text"
+                     name="q"
+                     value="{{ query }}"
+                     class="form-control"
+                     placeholder="Search by name, phone, email or customer code...">
+              <button class="btn btn-outline-secondary" type="submit">
+                Search
+              </button>
+            </div>
+          </form>
+
+          <ul class="list-group">
+
+            {% for c in customers %}
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+              <div>
+                <strong>{{ c.name }}</strong>
+
+                {% if c.code %}
+                  <span class="badge bg-warning-subtle text-warning ms-1">
+                    {{ c.code }}
+                  </span>
+                {% endif %}
+
+                {% if c.email %}
+                  <div class="small text-muted">
+                    <i class="ri-mail-line me-1"></i>
+                    {{ c.email }}
+                  </div>
+                {% endif %}
+
+                {% if c.phone %}
+                  <div class="small text-muted">
+                    <i class="ri-phone-line me-1"></i>
+                    {{ c.phone }}
+                  </div>
+                {% endif %}
+
+                {% if c.has_open %}
+                  <span class="badge text-bg-warning mt-1">
+                    <i class="ri-time-line me-1"></i>
+                    Open order
+                  </span>
+                {% endif %}
+              </div>
+
+              <div class="d-flex gap-2">
+                {% if request.user|has_app_perm:"customers.view" %}
+                <a href="{% url 'web:customer_detail' c.id %}" class="btn btn-sm btn-outline-info">
+                  <i class="ri-eye-line me-1"></i>
+                  View
+                </a>
+                {% endif %}
+
+                {% if request.user|has_app_perm:"orders.create" %}
+                <a href="{% url 'web:order_create_for_customer' c.id %}" class="btn btn-sm btn-primary">
+                  <i class="ri-shopping-cart-2-line me-1"></i>
+                  New Order
+                </a>
+                {% endif %}
+              </div>
+
+            </li>
+
+            {% empty %}
+            <li class="list-group-item text-center py-5">
+              <div class="text-muted">
+                <i class="ri-inbox-line fs-1 d-block mb-2"></i>
+                No customers found.
+              </div>
+
+              {% if request.user|has_app_perm:"customers.create" %}
+              <a href="{% url 'web:customer_create' %}" class="btn btn-warning text-dark fw-semibold mt-3">
+                <i class="ri-user-add-line me-1"></i>
+                Add New Customer
+              </a>
+              {% endif %}
+            </li>
+            {% endfor %}
+
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% else %}
+
+<div class="app-hero-header d-flex align-items-center">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
+      <a href="{% url 'web:home' %}">Home</a>
+    </li>
+    <li class="breadcrumb-item text-danger" aria-current="page">
+      No Access
+    </li>
+  </ol>
+</div>
+
+<div class="app-body">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+      <i class="ri-shield-cross-line display-4 text-danger"></i>
+      <h4 class="mt-3">You do not have permission to search customers for orders.</h4>
+      <p class="text-muted mb-0">
+        Required permissions: <code>customers.view</code> and <code>orders.create</code>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock %}
